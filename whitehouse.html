@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Office of the President | Republic of Aurelia | Official Government Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #faf8f2;
+            color: #2c2418;
+            line-height: 1.5;
+        }
+
+        :root {
+            --presidential-blue: #1a3a4f;
+            --presidential-gold: #b89a5a;
+            --presidential-maroon: #6e3b2c;
+            --presidential-cream: #fef7e8;
+            --presidential-ivory: #fcf8ef;
+            --presidential-gray: #5c5346;
+            --presidential-border: #dacaa8;
+            --presidential-olive: #7a6a4a;
+        }
+
+        .official-banner {
+            background: var(--presidential-blue);
+            color: var(--presidential-gold);
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--presidential-gold);
+            font-size: 0.65rem;
+            text-align: center;
+            letter-spacing: 2px;
+            font-family: 'Arial', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .main-header {
+            background: var(--presidential-ivory);
+            padding: 2rem 0 1.5rem 0;
+            border-bottom: 2px solid var(--presidential-gold);
+            position: relative;
+        }
+
+        .main-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--presidential-gold), var(--presidential-maroon), var(--presidential-gold));
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 1.8rem;
+            color: var(--presidential-blue);
+            font-weight: normal;
+            letter-spacing: 3px;
+            font-family: 'Georgia', serif;
+            text-transform: uppercase;
+        }
+
+        .title-section .subtitle {
+            color: var(--presidential-olive);
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        .presidential-seal {
+            width: 85px;
+            height: 85px;
+            border: 2px solid var(--presidential-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--presidential-cream);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .presidential-seal span {
+            font-size: 0.55rem;
+            color: var(--presidential-gold);
+            text-align: center;
+            font-family: monospace;
+            text-transform: uppercase;
+        }
+
+        .nav-bar {
+            background: var(--presidential-blue);
+            border-bottom: 1px solid var(--presidential-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.9rem 1.5rem;
+            color: var(--presidential-cream);
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(184, 154, 90, 0.2);
+            color: var(--presidential-gold);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .primary-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--presidential-border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            color: var(--presidential-blue);
+            border-left: 4px solid var(--presidential-gold);
+            padding-left: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: var(--presidential-maroon);
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--presidential-border);
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .presidential-portrait {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .portrait-placeholder {
+            width: 180px;
+            height: 220px;
+            background: var(--presidential-cream);
+            border: 1px solid var(--presidential-gold);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: var(--presidential-gray);
+            font-size: 0.8rem;
+        }
+
+        .signature-line {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 1.4rem;
+            color: var(--presidential-blue);
+            margin-top: 0.5rem;
+        }
+
+        .stat-box {
+            background: var(--presidential-cream);
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            border-left: 3px solid var(--presidential-gold);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            font-size: 0.8rem;
+            border-bottom: 1px dashed var(--presidential-border);
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: var(--presidential-olive);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-value {
+            font-family: 'Georgia', serif;
+        }
+
+        .cabinet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .cabinet-member {
+            background: var(--presidential-cream);
+            padding: 0.75rem;
+            border-left: 2px solid var(--presidential-gold);
+        }
+
+        .cabinet-title {
+            font-weight: bold;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--presidential-maroon);
+        }
+
+        .cabinet-name {
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--presidential-border);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--presidential-gold);
+            border-bottom: 1px solid var(--presidential-border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .eo-list {
+            list-style: none;
+        }
+
+        .eo-list li {
+            padding: 0.6rem 0;
+            border-bottom: 1px solid var(--presidential-border);
+            font-size: 0.75rem;
+        }
+
+        .eo-number {
+            font-weight: bold;
+            color: var(--presidential-blue);
+            font-family: monospace;
+        }
+
+        .eo-date {
+            font-size: 0.65rem;
+            color: var(--presidential-gray);
+        }
+
+        .notice {
+            background: var(--presidential-cream);
+            padding: 0.75rem;
+            font-size: 0.7rem;
+            color: var(--presidential-gray);
+            margin: 1rem 0;
+            border: 1px solid var(--presidential-border);
+            font-style: italic;
+        }
+
+        .formal-speech {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            font-size: 0.9rem;
+            text-align: justify;
+        }
+
+        .formal-speech p {
+            margin: 1rem 0;
+        }
+
+        .speech-signature {
+            margin-top: 2rem;
+            text-align: right;
+        }
+
+        .footer {
+            background: #1e2a2f;
+            color: #8b8a7a;
+            margin-top: 3rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.65rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--presidential-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section a {
+            color: #bbb8a8;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+            font-size: 0.65rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--presidential-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #3a3a2e;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .presidential-quote {
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--presidential-olive);
+            border-left: 2px solid var(--presidential-gold);
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .old-guard-badge {
+            display: inline-block;
+            background: var(--presidential-maroon);
+            color: var(--presidential-cream);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            font-family: monospace;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="official-banner">
+        EXECUTIVE OFFICE OF THE PRESIDENT • REPUBLIC OF AURELIA • ESTABLISHED ANNO DOMINI MMXXVI
+    </div>
+
+    <div class="main-header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>EXECUTIVE OFFICE</h1>
+                <h1 style="font-size: 1.2rem; letter-spacing: 4px; margin-top: -0.2rem;">OF THE PRESIDENT</h1>
+                <div class="subtitle">The White House • Seat of the Executive Authority • Since the Founding</div>
+            </div>
+            <div class="presidential-seal">
+                <span>SEAL OF THE<br>PRESIDENT<br>OF THE REPUBLIC</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home'); return false;">THE PRESIDENCY</a></li>
+                <li><a href="#" onclick="showSection('cabinet'); return false;">THE CABINET</a></li>
+                <li><a href="#" onclick="showSection('orders'); return false;">EXECUTIVE ORDERS</a></li>
+                <li><a href="#" onclick="showSection('speeches'); return false;">ADDRESSES & SPEECHES</a></li>
+                <li><a href="#" onclick="showSection('history'); return false;">HISTORY & TRADITION</a></li>
+                <li><a href="#" onclick="window.location.href='index.html';">RETURN TO MAIN PORTAL</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <!-- HOME / PRESIDENCY SECTION -->
+        <div id="home-section">
+            <div class="primary-card">
+                <h1 class="page-title">The Presidency of the Republic</h1>
+                
+                <div class="presidential-portrait">
+                    <div class="portrait-placeholder">
+                        OFFICIAL<br>PRESIDENTIAL<br>PORTRAIT<br>[To Be Commissioned]
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">The President</span>
+                        <span class="stat-value">His Excellency [To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Vice President</span>
+                        <span class="stat-value">The Honorable [To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Chief of Staff</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Counselor to the President</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Presidential Term</span>
+                        <span class="stat-value">First Session • Anno Domini 2026–2028</span>
+                    </div>
+                </div>
+
+                <div class="presidential-quote">
+                    "The Office of the President is not a prize to be seized, but a sacred trust to be discharged with fidelity, honor, and unwavering devotion to the Republic and its citizens."
+                    <br>— From the Inaugural Address of the First President
+                </div>
+
+                <h2 class="section-title">Biographical Sketch</h2>
+                <p>The President of the Republic of Aurelia serves as Head of State, Head of Government, and Commander-in-Chief of the Aurelian Armed Forces. The Office derives its authority from the Constitution of the Republic, adopted in the Year of Our Lord 2026, and from the sovereign consent of the citizenry.</p>
+                <p>The current President, whose name shall be announced upon the formal investiture, brings to the Office a distinguished record of public service, fidelity to the Constitution, and an unwavering commitment to the principles upon which this Republic was founded: liberty under law, justice for all, and the preservation of the national character for generations yet unborn.</p>
+
+                <h2 class="section-title">Powers & Responsibilities</h2>
+                <p>The Executive Power of the Republic is vested solely in the President, who shall exercise such authority in accordance with the Constitution and the laws duly enacted by the Congress. The President shall:</p>
+                <ul style="margin: 0.75rem 0 0 1.75rem;">
+                    <li>Serve as Commander-in-Chief of the Aurelian Armed Forces</li>
+                    <li>Appoint, with the advice and consent of the Senate, Ambassadors, Judges of the Supreme Court, and all other Officers of the Republic</li>
+                    <li>Take Care that the Laws be faithfully executed</li>
+                    <li>Receive Ambassadors and other public ministers</li>
+                    <li>Grant Reprieves and Pardons for Offenses against the Republic</li>
+                    <li>Issue Executive Orders and Proclamations as necessary to discharge the duties of the Office</li>
+                </ul>
+
+                <div class="notice">
+                    <strong>ON THE DIGNITY OF THE OFFICE:</strong> The President shall conduct the affairs of State with the gravity, decorum, and solemnity befitting the highest office in the Republic. All official communications bear the Seal of the President and are recorded in the National Archives for the instruction of posterity.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Executive Mansion</h3>
+                    <p style="font-size: 0.75rem;">The Executive Office is situated in the Presidential Mansion, a structure of classical design befitting the dignity of the Office. The Mansion serves as both the official residence of the First Family and the administrative center of the Executive Branch.</p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Presidential Succession</h3>
+                    <div class="stat-row"><span>1st</span><span>Vice President</span></div>
+                    <div class="stat-row"><span>2nd</span><span>Secretary of State</span></div>
+                    <div class="stat-row"><span>3rd</span><span>Secretary of the Treasury</span></div>
+                    <div class="stat-row"><span>4th</span><span>Secretary of Defense</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Contact the Executive Office</h3>
+                    <p style="font-size: 0.7rem;">Correspondence for the President may be directed to the Office of the Executive Secretary, Department of State, Republic of Aurelia. All communications shall be reviewed and responded to in due course according to the customs and practices of the Office.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CABINET SECTION -->
+        <div id="cabinet-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">The Cabinet of the Republic</h1>
+                <p>The Cabinet serves as the principal advisory body to the President, composed of the heads of the executive departments. Each Secretary is appointed by the President and confirmed by the Senate, and holds office at the pleasure of the President. The Cabinet convenes at the call of the President to deliberate upon matters of State.</p>
+
+                <h2 class="section-title">Cabinet Officers</h2>
+                <div class="cabinet-grid">
+                    <div class="cabinet-member">
+                        <div class="cabinet-title">Secretary of State</div>
+                        <div class="cabinet-name">[To be announced]</div>
+                    </div>
+                    <div class="cabinet-member">
+                        <div class="cabinet-title">Secretary of the Treasury</div>
+                        <div class="cabinet-name">[To be announced]</div>
+                    </div>
+                    <div class="cabinet-member">
+                        <div class="cabinet-title">Secretary of Defense</div>
+                        <div class="cabinet-name">[To be announced]</div>
+                    </div>
+                    <div class="cabinet-member">
+                        <div class="cabinet-title">Attorney General</div>
+                        <div class="cabinet-name">[To be announced]</div>
+                    </div>
+                    <div class="cabinet-member">
+                        <div class="cabinet-title">Secretary of the Interior</div>
+                        <div class="cabinet-name">[To be announced]</div>
+                    </div>
+                    <div class="cabinet-member">
+                        <div class="cabinet-title">Secretary of State for Culture</div>
+                        <div class="cabinet-name">[To be announced]</div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Cabinet Rank Officials</span>
+                        <span class="stat-value">Director of National Intelligence</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Cabinet Rank Officials</span>
+                        <span class="stat-value">Representative to the National Security Council</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Cabinet Rank Officials</span>
+                        <span class="stat-value">Administrator of the Postal Service</span>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <strong>Tradition of the Cabinet:</strong> The Cabinet convenes weekly in the Cabinet Room of the Executive Mansion, a tradition established at the Founding. Minutes of Cabinet meetings are preserved in the National Archives and made available to the public after a period of thirty years, in accordance with the traditions of republican governance.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Order of Precedence</h3>
+                    <div class="stat-row"><span>1.</span><span>Secretary of State</span></div>
+                    <div class="stat-row"><span>2.</span><span>Secretary of the Treasury</span></div>
+                    <div class="stat-row"><span>3.</span><span>Secretary of Defense</span></div>
+                    <div class="stat-row"><span>4.</span><span>Attorney General</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXECUTIVE ORDERS SECTION -->
+        <div id="orders-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Executive Orders & Proclamations</h1>
+                <p>Executive Orders are official directives issued by the President to officers of the executive branch, carrying the force of law. Proclamations are formal announcements of matters of public import. Both are recorded in the National Archives and constitute the official record of executive action.</p>
+
+                <h2 class="section-title">Executive Orders Issued</h2>
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">EO-001</span>
+                        <span class="stat-value">Establishment of the Aurelian Armed Forces</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">EO-002</span>
+                        <span class="stat-value">Establishment of the Aurelian Credit</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">EO-003</span>
+                        <span class="stat-value">Organization of the Executive Departments</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">EO-004</span>
+                        <span class="stat-value">Establishment of the National Security Council</span>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Presidential Proclamations</h2>
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">PROC-001</span>
+                        <span class="stat-value">Proclamation of the Founding of the Republic</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">PROC-002</span>
+                        <span class="stat-value">National Day of Thanksgiving</span>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <strong>On the Force of Executive Orders:</strong> Executive Orders shall be issued only upon matters within the constitutional authority of the President. All such orders are subject to judicial review and may be superseded by subsequent legislation.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Archival Access</h3>
+                    <p style="font-size: 0.7rem;">The complete text of all Executive Orders and Proclamations is preserved in the National Archives. Copies may be requested through the Office of the Federal Register.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPEECHES SECTION -->
+        <div id="speeches-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Addresses & Speeches</h1>
+                
+                <h2 class="section-title">Inaugural Address</h2>
+                <div class="formal-speech">
+                    <p>My Fellow Citizens of the Republic of Aurelia,</p>
+                    <p>On this day, in the first year of our Republic, we gather to consecrate by our solemn oaths the foundation of a new government—a government derived from the consent of the governed, established for the protection of their liberties, and dedicated to the proposition that justice, order, and virtue shall guide the affairs of State.</p>
+                    <p>We come not as revolutionaries seeking to cast down the old, but as builders raising up something new—a Republic founded upon the accumulated wisdom of ages, drawing from the wellsprings of constitutional governance, representative democracy, and the rule of law. Let it be said of us that we understood the weight of the trust placed in our hands, and that we discharged our duties with fidelity, honor, and unwavering devotion to the Republic and its citizens.</p>
+                    <p>The Office I now assume is not a prize to be seized, but a sacred trust to be discharged. I accept it with humility before the Almighty, with gratitude to those who have placed their confidence in me, and with a solemn pledge to serve the interests of all citizens without favor or prejudice.</p>
+                    <p>Let us go forward together, as one Republic, under one Constitution, united in purpose and resolved in our determination to secure the blessings of liberty for ourselves and for posterity.</p>
+                    <div class="speech-signature">
+                        — The President of the Republic of Aurelia<br>
+                        Anno Domini 2026
+                    </div>
+                </div>
+
+                <h2 class="section-title">State of the Republic Address</h2>
+                <div class="formal-speech">
+                    <p>Madam Vice President, Mr. Speaker, Members of the Congress, distinguished guests, and my fellow citizens:</p>
+                    <p>The State of our Republic is sound. Our institutions stand firm upon the foundations laid at the Founding. Our Treasury is in order, our Armed Forces stand ready, and our citizens go about their lawful pursuits under the protection of a government that respects their rights and serves their interests.</p>
+                    <p>Yet we must not mistake calm waters for an absence of current. The work of governance is never complete. The maintenance of liberty requires constant vigilance, the cultivation of virtue, and the active participation of an informed citizenry.</p>
+                    <p>In the coming session, I shall lay before the Congress a comprehensive agenda: to strengthen our national defense, to maintain the soundness of our currency, to foster the conditions for prosperity, and to preserve for future generations the inheritance we have received from those who came before.</p>
+                    <p>May God bless the Republic of Aurelia, and may God bless all who call it home.</p>
+                    <div class="speech-signature">
+                        — The President of the Republic of Aurelia<br>
+                        Anno Domini 2026
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Speech Archive</h3>
+                    <ul class="eo-list">
+                        <li><span class="eo-number">Inaugural Address</span><br><span class="eo-date">March 26, 2026</span></li>
+                        <li><span class="eo-number">State of the Republic</span><br><span class="eo-date">March 26, 2026</span></li>
+                        <li><span class="eo-number">Address on National Security</span><br><span class="eo-date">Forthcoming</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- HISTORY SECTION -->
+        <div id="history-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">History & Traditions of the Presidency</h1>
+                
+                <h2 class="section-title">The Founding of the Office</h2>
+                <p>The Office of the President was established by the Constitution of the Republic of Aurelia, adopted in the Year of Our Lord 2026. The framers of the Constitution, drawing upon the accumulated wisdom of centuries of republican governance, vested the executive power in a single President, to be elected by the citizens and to serve for a term of years certain.</p>
+                
+                <h2 class="section-title">Traditions of the Office</h2>
+                <p>The Presidency is attended by certain traditions and observances that have become established through custom and practice. These include:</p>
+                <ul style="margin: 0.75rem 0 0 1.75rem;">
+                    <li>The use of the honorific "His Excellency" when addressing the President</li>
+                    <li>The display of the Presidential Seal on all official communications</li>
+                    <li>The annual message to Congress on the State of the Republic</li>
+                    <li>The formal investiture ceremony attended by all branches of government</li>
+                    <li>The preservation of official portraits of each President in the National Archives</li>
+                </ul>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">First President</span>
+                        <span class="stat-value">[To be announced upon investiture]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Inauguration Date</span>
+                        <span class="stat-value">March 26, 2026</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Presidential Standard</span>
+                        <span class="stat-value">Azure, a gold eagle displayed</span>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <strong>Presidential Library:</strong> The records of each administration shall be preserved in the Presidential Library, established by law, and made available to scholars and the public in accordance with the provisions of the Presidential Records Act.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Presidential Artifacts</h3>
+                    <ul class="eo-list">
+                        <li>Presidential Seal (Original)</li>
+                        <li>Signing Desk from the Executive Mansion</li>
+                        <li>Collection of Presidential Signatures</li>
+                        <li>Inaugural Bibles and Documents</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (Visible on all pages) -->
+        <div class="right-column">
+            <div class="sidebar-card">
+                <h3>Executive Office Directory</h3>
+                <div class="stat-row"><span>Chief of Staff</span><span>[TBA]</span></div>
+                <div class="stat-row"><span>Deputy Chief of Staff</span><span>[TBA]</span></div>
+                <div class="stat-row"><span>Press Secretary</span><span>[TBA]</span></div>
+                <div class="stat-row"><span>Counsel to the President</span><span>[TBA]</span></div>
+                <div class="stat-row"><span>Executive Secretary</span><span>[TBA]</span></div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Recent Executive Actions</h3>
+                <ul class="eo-list">
+                    <li><span class="eo-number">EO-004</span> – National Security Council<br><span class="eo-date">March 26, 2026</span></li>
+                    <li><span class="eo-number">EO-003</span> – Executive Departments<br><span class="eo-date">March 26, 2026</span></li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Presidential Calendar</h3>
+                <div class="stat-row"><span>Cabinet Meeting</span><span>Weekly</span></div>
+                <div class="stat-row"><span>National Security Briefing</span><span>Daily</span></div>
+                <div class="stat-row"><span>Congressional Liaison</span><span>As Convened</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>EXECUTIVE OFFICE</h4>
+                <a href="#" onclick="showSection('home'); return false;">The Presidency</a>
+                <a href="#" onclick="showSection('cabinet'); return false;">The Cabinet</a>
+                <a href="#" onclick="showSection('orders'); return false;">Executive Orders</a>
+                <a href="#" onclick="showSection('speeches'); return false;">Addresses & Speeches</a>
+                <a href="#" onclick="showSection('history'); return false;">History & Tradition</a>
+            </div>
+            <div class="footer-section">
+                <h4>RELATED OFFICES</h4>
+                <a href="#">Office of Management & Budget</a>
+                <a href="#">National Security Council</a>
+                <a href="#">Council of Economic Advisors</a>
+                <a href="#">Office of the Executive Secretary</a>
+            </div>
+            <div class="footer-section">
+                <h4>PRESIDENTIAL DOCUMENTS</h4>
+                <a href="#">The Constitution</a>
+                <a href="#">Executive Orders Archive</a>
+                <a href="#">Presidential Proclamations</a>
+                <a href="#">Administrative Policy Statements</a>
+            </div>
+        </div>
+        <div class="copyright">
+            EXECUTIVE OFFICE OF THE PRESIDENT • REPUBLIC OF AURELIA • ANNO DOMINI MMXXVI
+        </div>
+    </div>
+
+    <script>
+        function showSection(section) {
+            const home = document.getElementById('home-section');
+            const cabinet = document.getElementById('cabinet-section');
+            const orders = document.getElementById('orders-section');
+            const speeches = document.getElementById('speeches-section');
+            const history = document.getElementById('history-section');
+            
+            home.classList.add('hidden');
+            cabinet.classList.add('hidden');
+            orders.classList.add('hidden');
+            speeches.classList.add('hidden');
+            history.classList.add('hidden');
+            
+            if (section === 'home') home.classList.remove('hidden');
+            else if (section === 'cabinet') cabinet.classList.remove('hidden');
+            else if (section === 'orders') orders.classList.remove('hidden');
+            else if (section === 'speeches') speeches.classList.remove('hidden');
+            else if (section === 'history') history.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

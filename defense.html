@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of Defense | Republic of Aurelia | Official Government Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #f5f3ef;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --dod-blue: #0a2f44;
+            --dod-green: #2f5e3a;
+            --dod-gold: #9b7b3c;
+            --dod-gray: #4a5568;
+            --dod-light: #f8f7f3;
+            --dod-border: #d4cfc0;
+            --dod-red: #8b3a3a;
+            --dod-olive: #5e6b3c;
+        }
+
+        .official-banner {
+            background: var(--dod-blue);
+            color: white;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid var(--dod-gold);
+            font-size: 0.7rem;
+            text-align: center;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .main-header {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--dod-border);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 1.6rem;
+            color: var(--dod-blue);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .title-section .subtitle {
+            color: var(--dod-gray);
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .seal-placeholder {
+            width: 70px;
+            height: 70px;
+            border: 1px solid var(--dod-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dod-light);
+        }
+
+        .seal-placeholder span {
+            font-size: 0.55rem;
+            color: var(--dod-gold);
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .nav-bar {
+            background: var(--dod-blue);
+            border-bottom: 1px solid var(--dod-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .primary-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--dod-border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            color: var(--dod-blue);
+            border-left: 3px solid var(--dod-gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: var(--dod-blue);
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid var(--dod-border);
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .branch-card {
+            background: var(--dod-light);
+            padding: 1rem;
+            border-left: 3px solid var(--dod-gold);
+        }
+
+        .branch-card h4 {
+            color: var(--dod-blue);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .branch-card p {
+            font-size: 0.75rem;
+            color: var(--dod-gray);
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.75rem;
+            margin: 1rem 0;
+        }
+
+        .equipment-item {
+            background: var(--dod-light);
+            padding: 0.75rem;
+            text-align: center;
+            border: 1px solid var(--dod-border);
+        }
+
+        .equipment-item .name {
+            font-weight: bold;
+            font-size: 0.85rem;
+            color: var(--dod-blue);
+        }
+
+        .equipment-item .caliber {
+            font-size: 0.7rem;
+            color: var(--dod-gold);
+            font-family: monospace;
+        }
+
+        .equipment-item .origin {
+            font-size: 0.65rem;
+            color: var(--dod-gray);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--dod-border);
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: var(--dod-blue);
+        }
+
+        .data-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--dod-border);
+        }
+
+        .stat-box {
+            background: var(--dod-light);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--dod-gold);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.8rem;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: var(--dod-gray);
+        }
+
+        .stat-value {
+            font-family: monospace;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--dod-border);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--dod-gold);
+            border-bottom: 1px solid var(--dod-border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--dod-gray);
+            margin-bottom: 0.25rem;
+            font-family: 'Arial', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--dod-border);
+            font-family: 'Times New Roman', serif;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .submit-button {
+            background: var(--dod-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.75rem;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .submit-button:hover {
+            background: var(--dod-green);
+        }
+
+        .notice {
+            background: var(--dod-light);
+            padding: 0.75rem;
+            font-size: 0.7rem;
+            color: var(--dod-gray);
+            margin: 1rem 0;
+            border: 1px solid var(--dod-border);
+        }
+
+        .alert-success {
+            background: #e6f0e6;
+            border-left: 3px solid var(--dod-green);
+            padding: 0.75rem;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: var(--dod-blue);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.65rem;
+            font-family: monospace;
+            margin-top: 0.25rem;
+        }
+
+        .footer {
+            background: #1e2a36;
+            color: #aaa;
+            margin-top: 2rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.7rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--dod-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+            font-size: 0.7rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--dod-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a3a46;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .op-status {
+            font-weight: bold;
+        }
+
+        .status-active {
+            color: var(--dod-green);
+        }
+
+        .status-planning {
+            color: var(--dod-gold);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="official-banner">
+        DEPARTMENT OF DEFENSE | REPUBLIC OF AURELIA | THE PENTAGON
+    </div>
+
+    <div class="main-header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>DEPARTMENT OF DEFENSE</h1>
+                <div class="subtitle">Office of the Secretary of Defense • Joint Chiefs of Staff • Aurelian Armed Forces</div>
+            </div>
+            <div class="seal-placeholder">
+                <span>DEPARTMENT<br>OF<br>DEFENSE</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home'); return false;">HOME</a></li>
+                <li><a href="#" onclick="showSection('branches'); return false;">BRANCHES</a></li>
+                <li><a href="#" onclick="showSection('equipment'); return false;">EQUIPMENT</a></li>
+                <li><a href="#" onclick="showSection('operations'); return false;">OPERATIONS</a></li>
+                <li><a href="#" onclick="showSection('personnel'); return false;">PERSONNEL</a></li>
+                <li><a href="#" onclick="window.location.href='index.html';">RETURN TO MAIN PORTAL</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <!-- HOME SECTION -->
+        <div id="home-section">
+            <div class="primary-card">
+                <h1 class="page-title">Department of Defense</h1>
+                
+                <p>The Department of Defense (DoD) is the executive agency responsible for providing the military forces necessary to deter war and protect the security of the Republic of Aurelia. The Department is headed by the Secretary of Defense, who serves as the principal defense policy advisor to the President and Commander-in-Chief.</p>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">SECRETARY OF DEFENSE</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">DEPUTY SECRETARY OF DEFENSE</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">CHAIRMAN, JOINT CHIEFS OF STAFF</span>
+                        <span class="stat-value">Grand Admiral [To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">VICE CHAIRMAN, JOINT CHIEFS</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Force Readiness Summary</h2>
+                <table class="data-table">
+                    <tr>
+                        <th>Branch</th>
+                        <th>Active Personnel</th>
+                        <th>Readiness Status</th>
+                    </tr>
+                    <tr>
+                        <td>Aurelian Army</td>
+                        <td id="army-personnel">0</td>
+                        <td id="army-readiness" class="status-active">GREEN</td>
+                    </tr>
+                    <tr>
+                        <td>Aurelian Navy</td>
+                        <td id="navy-personnel">0</td>
+                        <td id="navy-readiness" class="status-active">GREEN</td>
+                    </tr>
+                    <tr>
+                        <td>Marine Corps</td>
+                        <td id="marine-personnel">0</td>
+                        <td id="marine-readiness" class="status-active">GREEN</td>
+                    </tr>
+                    <tr>
+                        <td>Air Force</td>
+                        <td id="airforce-personnel">0</td>
+                        <td id="airforce-readiness" class="status-active">GREEN</td>
+                    </tr>
+                    <tr>
+                        <td>Astral Fleet</td>
+                        <td id="astral-personnel">0</td>
+                        <td id="astral-readiness" class="status-active">GREEN</td>
+                    </tr>
+                    <tr style="font-weight: bold;">
+                        <td>TOTAL FORCE</td>
+                        <td id="total-personnel">0</td>
+                        <td>READY</td>
+                    </tr>
+                </table>
+
+                <h2 class="section-title">NATO Standardization</h2>
+                <p>The Aurelian Armed Forces operate under NATO standardization agreements (STANAG) for equipment, ammunition, and operational procedures. All small arms utilize the 5.56×45mm NATO cartridge, ensuring interoperability and logistical commonality across all branches.</p>
+
+                <div class="notice">
+                    <strong>CURRENT FORCE POSTURE:</strong> All branches report readiness status GREEN. No active deployments outside normal training and operational cycles.
+                </div>
+
+                <h2 class="section-title">Recent Directives</h2>
+                <div class="stat-row">
+                    <span class="stat-label">March 26, 2026</span>
+                    <span>DoD Directive 001: Establishment of the Aurelian Armed Forces</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">March 26, 2026</span>
+                    <span>DoD Directive 002: NATO STANAG Adoption and Standardization</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">March 26, 2026</span>
+                    <span>DoD Directive 003: Astral Fleet Command Structure and Grand Admiral Authority</span>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Joint Chiefs of Staff</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">Grand Admiral</span>
+                        <span class="stat-value">Astral Fleet Commander</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Chief of Staff, Army</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Chief of Naval Operations</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Commandant, Marine Corps</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Chief of Staff, Air Force</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Strategic Documents</h3>
+                    <ul class="publication-list" style="list-style: none;">
+                        <li><a href="#">National Defense Strategy</a></li>
+                        <li><a href="#">DoD Directive 001</a></li>
+                        <li><a href="#">NATO STANAG Adoption Memo</a></li>
+                        <li><a href="#">Aurelian Military Doctrine</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- BRANCHES SECTION -->
+        <div id="branches-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Military Branches</h1>
+                
+                <div class="branch-grid">
+                    <div class="branch-card">
+                        <h4>AURELIAN ARMY</h4>
+                        <p>The Army provides ground forces for land-based military operations. Organized into infantry, armor, and special operations units.</p>
+                        <div class="rank-badge">Motto: "Stand Fast"</div>
+                    </div>
+                    <div class="branch-card">
+                        <h4>AURELIAN NAVY</h4>
+                        <p>The Navy maintains maritime superiority, sea control, and power projection through surface and subsurface assets.</p>
+                        <div class="rank-badge">Motto: "Sea Control"</div>
+                    </div>
+                    <div class="branch-card">
+                        <h4>MARINE CORPS</h4>
+                        <p>The Marine Corps serves as the nation's expeditionary force-in-readiness, specializing in amphibious and crisis response operations.</p>
+                        <div class="rank-badge">Motto: "First to Fight"</div>
+                    </div>
+                    <div class="branch-card">
+                        <h4>AIR FORCE</h4>
+                        <p>The Air Force delivers air superiority, strategic bombing, intelligence-surveillance-reconnaissance, and airlift capabilities.</p>
+                        <div class="rank-badge">Motto: "Aim High"</div>
+                    </div>
+                    <div class="branch-card">
+                        <h4>ASTRAL FLEET</h4>
+                        <p>The Astral Fleet provides system defense, space-based operations, and strategic deterrence. Commanded by the Grand Admiral.</p>
+                        <div class="rank-badge">Motto: "Beyond Horizons"</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Command Structure</h2>
+                <p>The Chairman of the Joint Chiefs of Staff is the highest-ranking military officer in the Aurelian Armed Forces. The Grand Admiral holds this position, exercising operational control over all branches under the authority of the Secretary of Defense and the Commander-in-Chief.</p>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">OPERATIONAL CONTROL</span>
+                        <span class="stat-value">Grand Admiral, Astral Fleet</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">ADMINISTRATIVE CONTROL</span>
+                        <span class="stat-value">Secretary of Defense</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">COMMAND AUTHORITY</span>
+                        <span class="stat-value">President of the Republic (Commander-in-Chief)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Enlisted Ranks (E-1 to E-9)</h3>
+                    <div class="stat-row"><span>E-1</span><span>Private / Seaman Recruit</span></div>
+                    <div class="stat-row"><span>E-2</span><span>Private Second Class / Seaman Apprentice</span></div>
+                    <div class="stat-row"><span>E-3</span><span>Private First Class / Seaman</span></div>
+                    <div class="stat-row"><span>E-4</span><span>Corporal / Petty Officer Third Class</span></div>
+                    <div class="stat-row"><span>E-5</span><span>Sergeant / Petty Officer Second Class</span></div>
+                    <div class="stat-row"><span>E-6</span><span>Staff Sergeant / Petty Officer First Class</span></div>
+                    <div class="stat-row"><span>E-7</span><span>Sergeant First Class / Chief Petty Officer</span></div>
+                    <div class="stat-row"><span>E-8</span><span>Master Sergeant / Senior Chief Petty Officer</span></div>
+                    <div class="stat-row"><span>E-9</span><span>Sergeant Major / Master Chief Petty Officer</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EQUIPMENT SECTION -->
+        <div id="equipment-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Equipment Inventory</h1>
+                
+                <p>The Aurelian Armed Forces utilize NATO-standard equipment across all branches. All small arms are chambered in 5.56×45mm NATO, ensuring logistical commonality and ammunition interoperability.</p>
+
+                <h2 class="section-title">Small Arms (5.56×45mm NATO)</h2>
+                <div class="equipment-grid">
+                    <div class="equipment-item">
+                        <div class="name">M4 Carbine</div>
+                        <div class="caliber">5.56×45mm NATO</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">M16A4 Rifle</div>
+                        <div class="caliber">5.56×45mm NATO</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">HK416</div>
+                        <div class="caliber">5.56×45mm NATO</div>
+                        <div class="origin">Germany / US</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">FN SCAR-L</div>
+                        <div class="caliber">5.56×45mm NATO</div>
+                        <div class="origin">Belgium / US</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">G36</div>
+                        <div class="caliber">5.56×45mm NATO</div>
+                        <div class="origin">Germany</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">M249 SAW</div>
+                        <div class="caliber">5.56×45mm NATO</div>
+                        <div class="origin">United States</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Support Weapons</h2>
+                <div class="equipment-grid">
+                    <div class="equipment-item">
+                        <div class="name">M240B GPMG</div>
+                        <div class="caliber">7.62×51mm NATO</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">M2 Browning HMG</div>
+                        <div class="caliber">.50 BMG (12.7×99mm)</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">M72 LAW</div>
+                        <div class="caliber">66mm Rocket</div>
+                        <div class="origin">United States / Norway</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">AT4 CS</div>
+                        <div class="caliber">84mm Rocket</div>
+                        <div class="origin">Sweden / United States</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Armored & Ground Vehicles</h2>
+                <div class="equipment-grid">
+                    <div class="equipment-item">
+                        <div class="name">M1A2 Abrams</div>
+                        <div class="caliber">120mm Main Gun</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">M2A3 Bradley</div>
+                        <div class="caliber">25mm Chain Gun / TOW</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">Leopard 2A7</div>
+                        <div class="caliber">120mm Main Gun</div>
+                        <div class="origin">Germany</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">Boxer MRAV</div>
+                        <div class="caliber">12.7mm HMG / 40mm GMG</div>
+                        <div class="origin">Germany / Netherlands</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Aircraft</h2>
+                <div class="equipment-grid">
+                    <div class="equipment-item">
+                        <div class="name">F-16 Fighting Falcon</div>
+                        <div class="caliber">20mm M61 Vulcan</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">Eurofighter Typhoon</div>
+                        <div class="caliber">27mm Mauser BK-27</div>
+                        <div class="origin">United Kingdom / Germany / Italy / Spain</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">CH-47 Chinook</div>
+                        <div class="caliber">Heavy Transport</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">NH90 Helicopter</div>
+                        <div class="caliber">Multi-role / Naval</div>
+                        <div class="origin">European Union</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">UH-60 Black Hawk</div>
+                        <div class="caliber">Utility Helicopter</div>
+                        <div class="origin">United States</div>
+                    </div>
+                    <div class="equipment-item">
+                        <div class="name">MQ-9 Reaper</div>
+                        <div class="caliber">UAV / Precision Strike</div>
+                        <div class="origin">United States</div>
+                    </div>
+                </div>
+
+                <div class="notice">
+                    <strong>NATO STANAG Compliance:</strong> All equipment listed meets NATO standardization agreements for ammunition, fuel, and logistical interoperability. The 5.56×45mm NATO cartridge is the standard issue across all small arms.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Ammunition Stockpile</h3>
+                    <div class="stat-row"><span>5.56×45mm NATO</span><span id="ammo-556">0</span></div>
+                    <div class="stat-row"><span>7.62×51mm NATO</span><span id="ammo-762">0</span></div>
+                    <div class="stat-row"><span>.50 BMG (12.7×99mm)</span><span id="ammo-50">0</span></div>
+                    <div class="stat-row"><span>120mm Tank Rounds</span><span id="ammo-120">0</span></div>
+                    <div class="stat-row"><span>Air-to-Air Missiles</span><span id="ammo-aam">0</span></div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Vehicle Inventory</h3>
+                    <div class="stat-row"><span>M1A2 Abrams</span><span id="tanks-m1">0</span></div>
+                    <div class="stat-row"><span>Leopard 2A7</span><span id="tanks-leopard">0</span></div>
+                    <div class="stat-row"><span>Bradley IFV</span><span id="ifv-bradley">0</span></div>
+                    <div class="stat-row"><span>Boxer MRAV</span><span id="apc-boxer">0</span></div>
+                    <div class="stat-row"><span>F-16 / Eurofighter</span><span id="aircraft-fighter">0</span></div>
+                    <div class="stat-row"><span>Helicopters</span><span id="aircraft-heli">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OPERATIONS SECTION -->
+        <div id="operations-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Operations & Planning</h1>
+                
+                <h2 class="section-title">Current Operations</h2>
+                <table class="data-table">
+                    <tr>
+                        <th>Operation</th>
+                        <th>Status</th>
+                        <th>Commander</th>
+                    </tr>
+                    <tr>
+                        <td>Operation STEADFAST DEFENDER</td>
+                        <td class="status-active">ACTIVE</td>
+                        <td>Army Command</td>
+                    </tr>
+                    <tr>
+                        <td>Operation SEA GUARDIAN</td>
+                        <td class="status-active">ACTIVE</td>
+                        <td>Naval Command</td>
+                    </tr>
+                    <tr>
+                        <td>Operation SKY SHIELD</td>
+                        <td class="status-active">ACTIVE</td>
+                        <td>Air Force Command</td>
+                    </tr>
+                    <tr>
+                        <td>Operation HORIZON WATCH</td>
+                        <td class="status-active">ACTIVE</td>
+                        <td>Astral Fleet Command</td>
+                    </tr>
+                </table>
+
+                <h2 class="section-title">Operational Planning</h2>
+                <form id="op-plan-form">
+                    <div class="form-group">
+                        <label>Operation Designation</label>
+                        <input type="text" id="op-name" placeholder="e.g., Operation [NAME]" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Lead Branch</label>
+                        <select id="op-branch">
+                            <option value="Army">Aurelian Army</option>
+                            <option value="Navy">Aurelian Navy</option>
+                            <option value="Marine Corps">Marine Corps</option>
+                            <option value="Air Force">Air Force</option>
+                            <option value="Astral Fleet">Astral Fleet</option>
+                            <option value="Joint">Joint Task Force</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Operation Type</label>
+                        <select id="op-type">
+                            <option value="Combat Operations">Combat Operations</option>
+                            <option value="Training Exercise">Training Exercise</option>
+                            <option value="Security Patrol">Security Patrol</option>
+                            <option value="Force Protection">Force Protection</option>
+                            <option value="Humanitarian Assistance">Humanitarian Assistance</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Operational Summary</label>
+                        <textarea id="op-summary" rows="3" placeholder="Mission objectives, force composition, timeline..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">SUBMIT OPERATIONAL PLAN</button>
+                </form>
+                <div id="op-message"></div>
+
+                <div class="notice">
+                    <strong>Planning Process:</strong> Operational plans are reviewed by the Joint Chiefs of Staff and approved by the Secretary of Defense. Combat operations require Presidential authorization.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Force Deployment</h3>
+                    <div class="stat-row"><span>Deployed Personnel</span><span id="deployed-personnel">0</span></div>
+                    <div class="stat-row"><span>Deployed Units</span><span id="deployed-units">0</span></div>
+                    <div class="stat-row"><span>Current OP Tempo</span><span>ROUTINE</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PERSONNEL SECTION -->
+        <div id="personnel-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Personnel & Recruitment</h1>
+                
+                <h2 class="section-title">Service Requirements</h2>
+                <p>All citizens of the Republic of Aurelia may volunteer for service in the Aurelian Armed Forces. There is no conscription at this time. Service members receive standard military pay in Aurelian Credits (AUR) and are eligible for government benefits.</p>
+
+                <h2 class="section-title">Recruitment Form</h2>
+                <form id="recruitment-form">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="recruit-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Citizen ID / Application Number</label>
+                        <input type="text" id="recruit-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Branch of Interest</label>
+                        <select id="recruit-branch">
+                            <option value="Army">Aurelian Army</option>
+                            <option value="Navy">Aurelian Navy</option>
+                            <option value="Marine Corps">Marine Corps</option>
+                            <option value="Air Force">Air Force</option>
+                            <option value="Astral Fleet">Astral Fleet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Previous Military Experience (if any)</label>
+                        <textarea id="recruit-experience" rows="2" placeholder="List any prior service, training, or relevant experience"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Preferred Assignment / MOS</label>
+                        <input type="text" id="recruit-mos" placeholder="e.g., Infantry, Armor Crew, Pilot, Logistics">
+                    </div>
+                    <button type="submit" class="submit-button">SUBMIT RECRUITMENT APPLICATION</button>
+                </form>
+                <div id="recruit-message"></div>
+
+                <div class="notice">
+                    <strong>Recruitment Status:</strong> All branches are accepting volunteers. Applicants will receive a response from the Department of Defense within 3-5 business days.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Benefits</h3>
+                    <ul class="publication-list" style="list-style: none;">
+                        <li>Competitive salary in AUR</li>
+                        <li>Housing allowance</li>
+                        <li>Government pension</li>
+                        <li>Educational benefits</li>
+                        <li>Medical coverage</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Basic Training</h3>
+                    <p style="font-size: 0.75rem;">All recruits complete basic military training (BMT) at the Aurelian Training Command. Training includes weapons qualification (5.56mm NATO), physical fitness, and branch-specific instruction.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>DEPARTMENT OF DEFENSE</h4>
+                <a href="#" onclick="showSection('home'); return false;">Home</a>
+                <a href="#" onclick="showSection('branches'); return false;">Branches</a>
+                <a href="#" onclick="showSection('equipment'); return false;">Equipment</a>
+                <a href="#" onclick="showSection('operations'); return false;">Operations</a>
+                <a href="#" onclick="showSection('personnel'); return false;">Personnel</a>
+            </div>
+            <div class="footer-section">
+                <h4>JOINT CHIEFS</h4>
+                <a href="#">Office of the Grand Admiral</a>
+                <a href="#">Army Staff</a>
+                <a href="#">Naval Operations</a>
+                <a href="#">Air Force Staff</a>
+            </div>
+            <div class="footer-section">
+                <h4>RESOURCES</h4>
+                <a href="#">National Defense Strategy</a>
+                <a href="#">NATO STANAG Documents</a>
+                <a href="#">Military Doctrine Library</a>
+                <a href="#">Recruitment Center</a>
+            </div>
+        </div>
+        <div class="copyright">
+            DEPARTMENT OF DEFENSE | REPUBLIC OF AURELIA | FORTITUDO PER UNITATEM
+        </div>
+    </div>
+
+    <script>
+        let forceData = {
+            armyPersonnel: 150,
+            navyPersonnel: 80,
+            marinePersonnel: 60,
+            airforcePersonnel: 70,
+            astralPersonnel: 40,
+            deployedPersonnel: 25,
+            deployedUnits: 3,
+            ammo556: 25000,
+            ammo762: 8000,
+            ammo50: 4000,
+            ammo120: 500,
+            ammoAam: 24,
+            tanksM1: 8,
+            tanksLeopard: 6,
+            ifvBradley: 12,
+            apcBoxer: 10,
+            aircraftFighter: 12,
+            aircraftHeli: 18
+        };
+
+        function updateAllDisplays() {
+            let totalPersonnel = forceData.armyPersonnel + forceData.navyPersonnel + forceData.marinePersonnel + 
+                                 forceData.airforcePersonnel + forceData.astralPersonnel;
+            
+            document.getElementById('army-personnel').textContent = forceData.armyPersonnel;
+            document.getElementById('navy-personnel').textContent = forceData.navyPersonnel;
+            document.getElementById('marine-personnel').textContent = forceData.marinePersonnel;
+            document.getElementById('airforce-personnel').textContent = forceData.airforcePersonnel;
+            document.getElementById('astral-personnel').textContent = forceData.astralPersonnel;
+            document.getElementById('total-personnel').textContent = totalPersonnel;
+            document.getElementById('deployed-personnel').textContent = forceData.deployedPersonnel;
+            document.getElementById('deployed-units').textContent = forceData.deployedUnits;
+            
+            document.getElementById('ammo-556').textContent = forceData.ammo556.toLocaleString();
+            document.getElementById('ammo-762').textContent = forceData.ammo762.toLocaleString();
+            document.getElementById('ammo-50').textContent = forceData.ammo50.toLocaleString();
+            document.getElementById('ammo-120').textContent = forceData.ammo120.toLocaleString();
+            document.getElementById('ammo-aam').textContent = forceData.ammoAam;
+            
+            document.getElementById('tanks-m1').textContent = forceData.tanksM1;
+            document.getElementById('tanks-leopard').textContent = forceData.tanksLeopard;
+            document.getElementById('ifv-bradley').textContent = forceData.ifvBradley;
+            document.getElementById('apc-boxer').textContent = forceData.apcBoxer;
+            document.getElementById('aircraft-fighter').textContent = forceData.aircraftFighter;
+            document.getElementById('aircraft-heli').textContent = forceData.aircraftHeli;
+        }
+
+        function showSection(section) {
+            const home = document.getElementById('home-section');
+            const branches = document.getElementById('branches-section');
+            const equipment = document.getElementById('equipment-section');
+            const operations = document.getElementById('operations-section');
+            const personnel = document.getElementById('personnel-section');
+            
+            home.classList.add('hidden');
+            branches.classList.add('hidden');
+            equipment.classList.add('hidden');
+            operations.classList.add('hidden');
+            personnel.classList.add('hidden');
+            
+            if (section === 'home') home.classList.remove('hidden');
+            else if (section === 'branches') branches.classList.remove('hidden');
+            else if (section === 'equipment') equipment.classList.remove('hidden');
+            else if (section === 'operations') operations.classList.remove('hidden');
+            else if (section === 'personnel') personnel.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('op-plan-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const opName = document.getElementById('op-name').value;
+            const opBranch = document.getElementById('op-branch').value;
+            const opType = document.getElementById('op-type').value;
+            
+            document.getElementById('op-message').innerHTML = `
+                <div class="alert-success">
+                    <strong>Operational Plan Submitted</strong><br>
+                    Operation: ${opName}<br>
+                    Lead Branch: ${opBranch}<br>
+                    Type: ${opType}<br>
+                    Reference Number: OP-${new Date().getFullYear()}-${Math.floor(Math.random() * 1000)}<br>
+                    Status: Under Review by Joint Chiefs of Staff
+                </div>
+            `;
+            document.getElementById('op-plan-form').reset();
+            setTimeout(() => {
+                document.getElementById('op-message').innerHTML = '';
+            }, 6000);
+        });
+
+        document.getElementById('recruitment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const recruitName = document.getElementById('recruit-name').value;
+            const recruitBranch = document.getElementById('recruit-branch').value;
+            
+            document.getElementById('recruit-message').innerHTML = `
+                <div class="alert-success">
+                    <strong>Recruitment Application Received</strong><br>
+                    Applicant: ${recruitName}<br>
+                    Branch: ${recruitBranch}<br>
+                    Application ID: R-${new Date().getFullYear()}-${Math.floor(Math.random() * 10000)}<br>
+                    Processing Time: 3-5 Business Days
+                </div>
+            `;
+            document.getElementById('recruitment-form').reset();
+            setTimeout(() => {
+                document.getElementById('recruit-message').innerHTML = '';
+            }, 6000);
+        });
+
+        updateAllDisplays();
+    </script>
+</body>
+</html>

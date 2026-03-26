@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelian Intelligence Agency | Republic of Aurelia | Official Government Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #f5f3ef;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --aia-blue: #0a2f44;
+            --aia-gray: #4a5568;
+            --aia-light: #f8f7f3;
+            --aia-border: #d4cfc0;
+            --aia-gold: #9b7b3c;
+            --classified-red: #8b3a3a;
+            --black: #111111;
+        }
+
+        .official-banner {
+            background: var(--aia-blue);
+            color: white;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid var(--aia-gold);
+            font-size: 0.7rem;
+            text-align: center;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .main-header {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--aia-border);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 1.6rem;
+            color: var(--aia-blue);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .title-section .subtitle {
+            color: var(--aia-gray);
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .seal-placeholder {
+            width: 70px;
+            height: 70px;
+            border: 1px solid var(--aia-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--aia-light);
+        }
+
+        .seal-placeholder span {
+            font-size: 0.55rem;
+            color: var(--aia-gold);
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .nav-bar {
+            background: var(--aia-blue);
+            border-bottom: 1px solid var(--aia-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .primary-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--aia-border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            color: var(--aia-blue);
+            border-left: 3px solid var(--aia-gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: var(--aia-blue);
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid var(--aia-border);
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-box {
+            background: var(--aia-light);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--aia-gold);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.8rem;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: var(--aia-gray);
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--aia-border);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--aia-gold);
+            border-bottom: 1px solid var(--aia-border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .notice {
+            background: var(--aia-light);
+            padding: 0.75rem;
+            font-size: 0.7rem;
+            color: var(--aia-gray);
+            margin: 1rem 0;
+            border: 1px solid var(--aia-border);
+        }
+
+        .classified-link {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0f0f0;
+            border: 1px dashed var(--aia-gray);
+        }
+
+        .classified-link a {
+            color: var(--aia-blue);
+            text-decoration: none;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .classified-link a:hover {
+            color: var(--classified-red);
+        }
+
+        .footer {
+            background: #1e2a36;
+            color: #aaa;
+            margin-top: 2rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.7rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--aia-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+            font-size: 0.7rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--aia-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a3a46;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background-color: #0a0a1a;
+            margin: 10% auto;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid var(--classified-red);
+            box-shadow: 0 0 30px rgba(139,58,58,0.3);
+            font-family: monospace;
+        }
+
+        .modal-content h3 {
+            color: var(--classified-red);
+            margin-bottom: 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            padding: 0.75rem;
+            background: #1a1a2a;
+            border: 1px solid var(--classified-red);
+            color: white;
+            font-family: monospace;
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+
+        .modal-content button {
+            background: var(--classified-red);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            width: 100%;
+            font-family: monospace;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-content button:hover {
+            background: #6a2a2a;
+        }
+
+        .close-modal {
+            float: right;
+            color: var(--classified-red);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Classified Section Styles */
+        .classified-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .classified-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--classified-red);
+            padding-bottom: 1rem;
+        }
+
+        .classified-header h1 {
+            color: var(--classified-red);
+            font-family: monospace;
+            letter-spacing: 4px;
+        }
+
+        .classified-header p {
+            color: var(--aia-gray);
+            font-family: monospace;
+        }
+
+        .briefing-card {
+            background: #0a0a0f;
+            border: 1px solid var(--classified-red);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(139,58,58,0.2);
+        }
+
+        .briefing-header {
+            border-bottom: 1px solid var(--classified-red);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .briefing-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--classified-red);
+            font-family: monospace;
+        }
+
+        .briefing-classification {
+            display: inline-block;
+            background: var(--classified-red);
+            color: white;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.65rem;
+            font-family: monospace;
+            margin-top: 0.5rem;
+        }
+
+        .briefing-date {
+            color: var(--aia-gray);
+            font-family: monospace;
+            font-size: 0.7rem;
+            margin-top: 0.5rem;
+        }
+
+        .briefing-content {
+            font-family: monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        .briefing-content p {
+            margin: 1rem 0;
+        }
+
+        .redacted {
+            background: #2a2a2a;
+            color: #2a2a2a;
+            padding: 0 0.2rem;
+            user-select: none;
+        }
+
+        .briefing-footer {
+            margin-top: 1rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid #2a2a2a;
+            font-size: 0.65rem;
+            color: var(--aia-gray);
+            font-family: monospace;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: var(--aia-blue);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            margin-bottom: 2rem;
+            font-family: monospace;
+        }
+
+        .back-button:hover {
+            background: var(--classified-red);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Main Public Site -->
+    <div id="public-site">
+        <div class="official-banner">
+            AURELIAN INTELLIGENCE AGENCY | REPUBLIC OF AURELIA | OFFICE OF THE DIRECTOR
+        </div>
+
+        <div class="main-header">
+            <div class="header-container">
+                <div class="title-section">
+                    <h1>AURELIAN INTELLIGENCE AGENCY</h1>
+                    <div class="subtitle">Office of the Director of National Intelligence • Analysis • Counterintelligence • Covert Operations</div>
+                </div>
+                <div class="seal-placeholder">
+                    <span>AIA<br>OFFICIAL<br>SEAL</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-bar">
+            <div class="nav-container">
+                <ul class="nav-links">
+                    <li><a href="#" onclick="showPublicSection('home'); return false;">HOME</a></li>
+                    <li><a href="#" onclick="showPublicSection('about'); return false;">ABOUT AIA</a></li>
+                    <li><a href="#" onclick="showPublicSection('leadership'); return false;">LEADERSHIP</a></li>
+                    <li><a href="#" onclick="showPublicSection('careers'); return false;">CAREERS</a></li>
+                    <li><a href="#" onclick="showPublicSection('contact'); return false;">CONTACT</a></li>
+                    <li><a href="#" onclick="window.location.href='index.html';">RETURN TO MAIN PORTAL</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="main-content" id="public-content">
+            <div id="public-home">
+                <div class="primary-card">
+                    <h1 class="page-title">Aurelian Intelligence Agency</h1>
+                    
+                    <p>The Aurelian Intelligence Agency (AIA) is the premier foreign intelligence service of the Republic of Aurelia. Established by executive order, the AIA is responsible for the collection, analysis, and dissemination of foreign intelligence, counterintelligence operations, and covert action as directed by the National Security Council.</p>
+
+                    <div class="stat-box">
+                        <div class="stat-row">
+                            <span class="stat-label">DIRECTOR OF NATIONAL INTELLIGENCE</span>
+                            <span class="stat-value">[Classified]</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">DEPUTY DIRECTOR</span>
+                            <span class="stat-value">[Classified]</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">CHIEF OF OPERATIONS</span>
+                            <span class="stat-value">[Classified]</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">CHIEF ANALYST</span>
+                            <span class="stat-value">[Classified]</span>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title">Mission Statement</h2>
+                    <p>The AIA provides timely, accurate, and actionable intelligence to the President, the National Security Council, and other government officials in order to protect the national security of the Republic of Aurelia and advance its foreign policy objectives.</p>
+
+                    <h2 class="section-title">Core Functions</h2>
+                    <ul style="margin: 0.5rem 0 0 1.5rem;">
+                        <li>Collection of foreign intelligence through human sources (HUMINT)</li>
+                        <li>Signals intelligence (SIGINT) and cyber operations</li>
+                        <li>Geospatial intelligence (GEOINT) analysis</li>
+                        <li>Counterintelligence operations and security investigations</li>
+                        <li>Covert action as directed by the National Security Council</li>
+                    </ul>
+
+                    <div class="notice">
+                        <strong>Public Notice:</strong> The Aurelian Intelligence Agency does not comment on operational matters. All personnel information is classified.
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Directorate Structure</h3>
+                        <div class="stat-row"><span>Directorate of Operations</span><span>COVERT</span></div>
+                        <div class="stat-row"><span>Directorate of Analysis</span><span>INTELLIGENCE</span></div>
+                        <div class="stat-row"><span>Directorate of Science & Tech</span><span>INNOVATION</span></div>
+                        <div class="stat-row"><span>Directorate of Counterintelligence</span><span>SECURITY</span></div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Quick Facts</h3>
+                        <div class="stat-row"><span>Established</span><span>2026</span></div>
+                        <div class="stat-row"><span>Headquarters</span><span>[Classified]</span></div>
+                        <div class="stat-row"><span>Annual Budget</span><span>[Classified]</span></div>
+                        <div class="stat-row"><span>Personnel</span><span>[Classified]</span></div>
+                    </div>
+
+                    <div class="sidebar-card">
+                        <h3>Public Documents</h3>
+                        <ul style="list-style: none;">
+                            <li><a href="#">AIA Fact Sheet (PDF)</a></li>
+                            <li><a href="#">Freedom of Information Act</a></li>
+                            <li><a href="#">Inspector General Reports</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="public-about" class="hidden">
+                <div class="primary-card">
+                    <h1 class="page-title">About the AIA</h1>
+                    <p>The Aurelian Intelligence Agency was established in 2026 to centralize the Republic's foreign intelligence capabilities. Operating under the authority of the National Security Act, the AIA conducts intelligence collection and analysis in support of national security objectives.</p>
+                    
+                    <h2 class="section-title">Legal Authority</h2>
+                    <p>The AIA operates under Executive Order and the National Security Act of 2026. All activities are conducted in accordance with applicable laws and with oversight from the Congressional Intelligence Committees.</p>
+                    
+                    <h2 class="section-title">Oversight</h2>
+                    <p>The AIA is subject to oversight by the National Security Council, the Congressional Intelligence Committees, and the Office of the Inspector General. All covert actions require presidential authorization and notification to Congress.</p>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>History</h3>
+                        <p style="font-size: 0.75rem;">The AIA was formed through the consolidation of the Republic's disparate intelligence capabilities into a single, integrated agency under the Director of National Intelligence.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="public-leadership" class="hidden">
+                <div class="primary-card">
+                    <h1 class="page-title">Leadership</h1>
+                    <p>For operational security reasons, the identities of senior AIA leadership are classified. The Director of National Intelligence reports directly to the President and the National Security Council.</p>
+                    
+                    <div class="stat-box">
+                        <div class="stat-row"><span>Director of National Intelligence</span><span>CLASSIFIED</span></div>
+                        <div class="stat-row"><span>Deputy Director</span><span>CLASSIFIED</span></div>
+                        <div class="stat-row"><span>Director of Operations</span><span>CLASSIFIED</span></div>
+                        <div class="stat-row"><span>Director of Analysis</span><span>CLASSIFIED</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="public-careers" class="hidden">
+                <div class="primary-card">
+                    <h1 class="page-title">Careers at the AIA</h1>
+                    <p>The Aurelian Intelligence Agency seeks dedicated professionals to support the Republic's national security mission. Positions are available in analysis, operations, technology, and support services.</p>
+                    
+                    <h2 class="section-title">Current Opportunities</h2>
+                    <ul style="margin: 0.5rem 0 0 1.5rem;">
+                        <li>Intelligence Analyst (All-Source)</li>
+                        <li>Operations Officer (Covert Action)</li>
+                        <li>Cyber Threat Analyst</li>
+                        <li>Language Analyst</li>
+                        <li>Technical Operations Specialist</li>
+                    </ul>
+                    
+                    <div class="notice">
+                        <strong>Application Process:</strong> Qualified candidates should submit applications through secure channels. Due to the sensitive nature of our work, background investigations are required for all positions.
+                    </div>
+                </div>
+            </div>
+
+            <div id="public-contact" class="hidden">
+                <div class="primary-card">
+                    <h1 class="page-title">Contact the AIA</h1>
+                    <p>The Aurelian Intelligence Agency does not accept unsolicited inquiries. For official government correspondence, please use secure government channels.</p>
+                    
+                    <div class="notice">
+                        <strong>Secure Communications:</strong> All official communications with the AIA must be conducted through approved government networks.
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>CLASSIFIED ACCESS</h3>
+                    <div class="classified-link">
+                        <a href="#" id="classified-trigger">AUTHORIZED PERSONNEL ACCESS</a>
+                    </div>
+                    <p style="font-size: 0.65rem; text-align: center; margin-top: 0.5rem;">Authorized personnel only. Unauthorized access is prohibited by law.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Code Entry -->
+    <div id="code-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>⚠ CLASSIFIED ACCESS ⚠</h3>
+            <p style="color: #ccc; font-size: 0.8rem;">Enter authorization code:</p>
+            <input type="password" id="access-code" placeholder="ACCESS CODE">
+            <button id="submit-code">VERIFY CREDENTIALS</button>
+            <p style="color: #666; font-size: 0.7rem; margin-top: 1rem;">Unauthorized access is a violation of the National Security Act.</p>
+        </div>
+    </div>
+
+    <!-- Classified Section (Hidden Initially) -->
+    <div id="classified-site" class="hidden">
+        <div class="classified-container">
+            <a href="#" id="back-to-public" class="back-button">← RETURN TO PUBLIC SITE</a>
+            
+            <div class="classified-header">
+                <h1>TOP SECRET // SI // NOFORN</h1>
+                <p>AURELIAN INTELLIGENCE AGENCY • CLASSIFIED INTELLIGENCE DIVISION</p>
+                <p style="font-size: 0.7rem;">Authorized Personnel Only • Unauthorized Access Subject to Prosecution</p>
+            </div>
+
+            <!-- Briefing 1: Ready or Not Operation -->
+            <div class="briefing-card">
+                <div class="briefing-header">
+                    <div class="briefing-title">OPERATION: CLEAN SWEEP</div>
+                    <div class="briefing-classification">TOP SECRET // NOFORN</div>
+                    <div class="briefing-date">CLASSIFIED BRIEFING • MARCH 2026</div>
+                </div>
+                <div class="briefing-content">
+                    <p><strong>SUBJECT:</strong> Counter-narcotics Raid • Los Sueños, South America</p>
+                    <p><strong>BACKGROUND:</strong> On March 22, 2026, elements of the AIA Special Activities Division, operating in coordination with local assets, conducted a targeted raid on a suspected cartel safehouse in the Los Sueños metropolitan area. Intelligence indicated the location was being used as a transshipment point for narcotics destined for Aurelian territory.</p>
+                    <p><strong>EXECUTION:</strong> At 0347 hours local time, a twelve-man assault team breached the target structure utilizing dynamic entry techniques. Resistance was encountered from six armed hostiles. All hostiles were neutralized. The team secured approximately 45 kilograms of cocaine, three kilograms of fentanyl, and digital evidence linking the operation to a transnational criminal organization known as "The Collective."</p>
+                    <p><strong>CASUALTIES:</strong> Friendly: None. Hostile: 6 KIA.</p>
+                    <p><strong>INTELLIGENCE HIGHLIGHTS:</strong> Digital forensics recovered from the site indicate The Collective has established financial networks operating within Aurelian financial systems. Further investigation is ongoing. The operation was conducted without loss of cover and no media exposure was generated.</p>
+                    <p class="redacted">[REDACTED] connection to foreign state actor under investigation. [REDACTED] remains at large. Assets in region maintained.</p>
+                </div>
+                <div class="briefing-footer">
+                    DISTRIBUTION: NSC • DNI • DOD • CLASSIFIED ARCHIVES | FILE: OP-CLEANSWEEP-0326
+                </div>
+            </div>
+
+            <!-- Briefing 2: Assassination Operation -->
+            <div class="briefing-card">
+                <div class="briefing-header">
+                    <div class="briefing-title">OPERATION: QUIET HAMMER</div>
+                    <div class="briefing-classification">TOP SECRET // NOFORN // ORCON</div>
+                    <div class="briefing-date">CLASSIFIED BRIEFING • FEBRUARY 2026</div>
+                </div>
+                <div class="briefing-content">
+                    <p><strong>SUBJECT:</strong> Targeted Elimination • High-Value Individual (HVI)</p>
+                    <p><strong>TARGET:</strong> Designated HVI-7, codename "THE ARCHITECT" — Senior financial facilitator for the Eastern Syndicate, responsible for laundering approximately $47 million in illicit funds through shell corporations operating in three jurisdictions. Intelligence confirmed target was planning to expand operations into Aurelian territory.</p>
+                    <p><strong>METHOD:</strong> AIA paramilitary operatives executed a precision interdiction operation at target's private residence outside Sarajevo, Bosnia and Herzegovina. Operation utilized suppressed subsonic ammunition (9mm) with single operator, single shot. Target eliminated with no collateral casualties.</p>
+                    <p><strong>POST-OPERATION:</strong> Extraction conducted via overland route to safe house in Split, Croatia. Operative exfiltrated without incident. Local authorities investigating as "unknown assailant." No forensic link to Aurelian operations.</p>
+                    <p><strong>INTELLIGENCE YIELD:</strong> Target's encrypted devices recovered and transported to AIA laboratories. Decryption ongoing. Preliminary analysis has identified additional financial networks operating within Aurelian economic sectors.</p>
+                    <p><strong>ASSESSMENT:</strong> Operation successfully degraded Eastern Syndicate financial capabilities and disrupted planned expansion into Aurelian territory. Follow-on operations to target remaining network elements are in planning phase.</p>
+                    <p class="redacted">[REDACTED] [REDACTED] [REDACTED]</p>
+                </div>
+                <div class="briefing-footer">
+                    DISTRIBUTION: NSC • DNI • LIMITED DISTRIBUTION | FILE: OP-QUIETHAMMER-0226
+                </div>
+            </div>
+
+            <!-- Briefing 3: Arma 3 Covert Insertion -->
+            <div class="briefing-card">
+                <div class="briefing-header">
+                    <div class="briefing-title">OPERATION: DARK WATER</div>
+                    <div class="briefing-classification">TOP SECRET // SI // NOFORN</div>
+                    <div class="briefing-date">CLASSIFIED BRIEFING • JANUARY 2026</div>
+                </div>
+                <div class="briefing-content">
+                    <p><strong>SUBJECT:</strong> Maritime Covert Insertion • Black Sea Region</p>
+                    <p><strong>BACKGROUND:</strong> AIA Special Activities Division conducted a maritime infiltration operation to retrieve signals intelligence (SIGINT) assets from a hostile environment in the Black Sea region. Operation required undetected insertion, extraction, and exfiltration of a four-man team with classified technical equipment.</p>
+                    <p><strong>EXECUTION:</strong> Team inserted via combat rubber raiding craft (CRRC) from a civilian-chartered vessel operating under commercial cover. Navigated 14 nautical miles to insertion point under night vision conditions. Ground team linked with asset codename "ECHO-7," retrieved two hard drives containing intercepted communications from a foreign military installation.</p>
+                    <p><strong>CONTACT:</strong> During extraction, team encountered a two-man patrol. Personnel were neutralized with subsonic ammunition. Secondary exfiltration route activated. Team extracted to secondary vessel offshore. All personnel returned to safe house in Varna, Bulgaria within 48 hours.</p>
+                    <p><strong>INTELLIGENCE YIELD:</strong> Recovered materials contain encrypted communications between foreign military units and non-state actors operating in the region. Analysis ongoing. Preliminary indications suggest coordination of unauthorized maritime activity near Aurelian economic exclusion zones.</p>
+                    <p><strong>ASSESSMENT:</strong> Operation successful. Asset ECHO-7 relocated to safe location. SIGINT collection continues. Hostile forces unaware of operation's true nature.</p>
+                </div>
+                <div class="briefing-footer">
+                    DISTRIBUTION: DNI • DO • LIMITED DISTRIBUTION | FILE: OP-DARKWATER-0126
+                </div>
+            </div>
+
+            <!-- Briefing 4: Counterintelligence Investigation -->
+            <div class="briefing-card">
+                <div class="briefing-header">
+                    <div class="briefing-title">COUNTERINTELLIGENCE INVESTIGATION: CYPHER</div>
+                    <div class="briefing-classification">TOP SECRET // HCS-O // NOFORN</div>
+                    <div class="briefing-date">CLASSIFIED BRIEFING • DECEMBER 2025</div>
+                </div>
+                <div class="briefing-content">
+                    <p><strong>SUBJECT:</strong> Foreign Intelligence Service Penetration Attempt</p>
+                    <p><strong>DETAILS:</strong> AIA Counterintelligence Division identified and neutralized an attempt by a foreign intelligence service to recruit an Aurelian national with access to sensitive defense technologies. The individual, designated SOURCE-ALPHA, was approached by an unidentified foreign operative at a technical conference in Geneva, Switzerland.</p>
+                    <p><strong>RESOLUTION:</strong> Under AIA direction, SOURCE-ALPHA engaged with the foreign operative, feeding disinformation regarding Aurelian defense procurement schedules and technical specifications. The foreign operative has been identified as affiliated with the <span class="redacted">[REDACTED]</span> Intelligence Service. Monitoring continues.</p>
+                    <p><strong>LESSONS LEARNED:</strong> The operation validated AIA's counterintelligence protocols and identified vulnerabilities in security clearance processes. Enhanced vetting procedures have been implemented. No classified information was compromised.</p>
+                    <p><strong>CURRENT STATUS:</strong> Foreign operative remains under surveillance. Operation CYPHER ongoing. All Aurelian personnel briefed and cleared.</p>
+                </div>
+                <div class="briefing-footer">
+                    DISTRIBUTION: DNI • ODNI • CI DIVISION | FILE: CI-CYPHER-1225
+                </div>
+            </div>
+
+            <!-- Briefing 5: Ready or Not Human Trafficking Op -->
+            <div class="briefing-card">
+                <div class="briefing-header">
+                    <div class="briefing-title">OPERATION: ANGEL GUARDIAN</div>
+                    <div class="briefing-classification">TOP SECRET // NOFORN</div>
+                    <div class="briefing-date">CLASSIFIED BRIEFING • NOVEMBER 2025</div>
+                </div>
+                <div class="briefing-content">
+                    <p><strong>SUBJECT:</strong> Human Trafficking Interdiction • Eastern Europe</p>
+                    <p><strong>BACKGROUND:</strong> AIA assets identified a human trafficking network operating between Eastern Europe and Western markets. Intelligence indicated the network was responsible for the exploitation of approximately 200 individuals over an 18-month period.</p>
+                    <p><strong>OPERATION:</strong> AIA paramilitary operatives, working with host-nation law enforcement, conducted a simultaneous raid on three safe houses in Bucharest, Romania. Operation involved 24 operatives, 6 support personnel, and coordination with Romanian counter-trafficking units.</p>
+                    <p><strong>RESULTS:</strong> Twelve hostiles detained. Seventeen victims recovered and transported to safe facilities. Network financial records seized. Analysis identified connections to organized crime elements operating within Aurelian territory. Follow-on operations targeting Aurelian-based facilitators are in planning.</p>
+                    <p><strong>INTELLIGENCE YIELD:</strong> Digital evidence recovered includes communications with individuals operating within Aurelian jurisdiction. Referral to Aurelian Department of Justice for prosecution action. Operation ANGEL GUARDIAN remains active.</p>
+                </div>
+                <div class="briefing-footer">
+                    DISTRIBUTION: NSC • DNI • DOJ • LIMITED | FILE: OP-ANGELGUARDIAN-1125
+                </div>
+            </div>
+
+            <div class="classified-header" style="margin-top: 2rem;">
+                <p style="font-size: 0.7rem;">THIS DOCUMENT CONTAINS CLASSIFIED INTELLIGENCE • DESTROY BY SHREDDING • REPORT ANY UNAUTHORIZED DISCLOSURE IMMEDIATELY</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>AURELIAN INTELLIGENCE AGENCY</h4>
+                <a href="#" onclick="showPublicSection('home'); return false;">Home</a>
+                <a href="#" onclick="showPublicSection('about'); return false;">About AIA</a>
+                <a href="#" onclick="showPublicSection('leadership'); return false;">Leadership</a>
+                <a href="#" onclick="showPublicSection('careers'); return false;">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h4>OVERSIGHT</h4>
+                <a href="#">Congressional Intelligence Committees</a>
+                <a href="#">Office of Inspector General</a>
+                <a href="#">National Security Council</a>
+            </div>
+            <div class="footer-section">
+                <h4>RESOURCES</h4>
+                <a href="#">Freedom of Information Act</a>
+                <a href="#">Whistleblower Protection</a>
+                <a href="#">Contact the OIG</a>
+            </div>
+        </div>
+        <div class="copyright">
+            AURELIAN INTELLIGENCE AGENCY | PROTECTING THE REPUBLIC | AUTHORIZED PERSONNEL ONLY
+        </div>
+    </div>
+
+    <script>
+        function showPublicSection(section) {
+            const home = document.getElementById('public-home');
+            const about = document.getElementById('public-about');
+            const leadership = document.getElementById('public-leadership');
+            const careers = document.getElementById('public-careers');
+            const contact = document.getElementById('public-contact');
+            
+            home.classList.add('hidden');
+            about.classList.add('hidden');
+            leadership.classList.add('hidden');
+            careers.classList.add('hidden');
+            contact.classList.add('hidden');
+            
+            if (section === 'home') home.classList.remove('hidden');
+            else if (section === 'about') about.classList.remove('hidden');
+            else if (section === 'leadership') leadership.classList.remove('hidden');
+            else if (section === 'careers') careers.classList.remove('hidden');
+            else if (section === 'contact') contact.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Modal functionality
+        const modal = document.getElementById('code-modal');
+        const classifiedTrigger = document.getElementById('classified-trigger');
+        const closeModal = document.querySelector('.close-modal');
+        const submitCode = document.getElementById('submit-code');
+        const codeInput = document.getElementById('access-code');
+        const publicSite = document.getElementById('public-site');
+        const classifiedSite = document.getElementById('classified-site');
+        const backButton = document.getElementById('back-to-public');
+
+        classifiedTrigger.onclick = function(e) {
+            e.preventDefault();
+            modal.style.display = 'block';
+        }
+
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+            codeInput.value = '';
+        }
+
+        submitCode.onclick = function() {
+            if (codeInput.value === '123') {
+                modal.style.display = 'none';
+                publicSite.classList.add('hidden');
+                classifiedSite.classList.remove('hidden');
+                document.body.style.background = '#050505';
+                codeInput.value = '';
+            } else {
+                alert('INVALID ACCESS CODE. UNAUTHORIZED ACCESS ATTEMPT LOGGED.');
+                codeInput.value = '';
+                modal.style.display = 'none';
+            }
+        }
+
+        backButton.onclick = function(e) {
+            e.preventDefault();
+            publicSite.classList.remove('hidden');
+            classifiedSite.classList.add('hidden');
+            document.body.style.background = '#f5f3ef';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+                codeInput.value = '';
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && modal.style.display === 'block') {
+                modal.style.display = 'none';
+                codeInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>

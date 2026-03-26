@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of the Treasury | Republic of Aurelia | Official Government Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #f5f3ef;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --treasury-blue: #0a2f44;
+            --treasury-green: #2c5e3a;
+            --treasury-gold: #9b7b3c;
+            --treasury-gray: #4a5568;
+            --treasury-light: #f8f7f3;
+            --treasury-border: #d4cfc0;
+            --treasury-red: #8b3a3a;
+        }
+
+        .official-banner {
+            background: var(--treasury-blue);
+            color: white;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid var(--treasury-gold);
+            font-size: 0.7rem;
+            text-align: center;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .main-header {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--treasury-border);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 1.6rem;
+            color: var(--treasury-blue);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .title-section .subtitle {
+            color: var(--treasury-gray);
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+            text-transform: uppercase;
+        }
+
+        .seal-placeholder {
+            width: 70px;
+            height: 70px;
+            border: 1px solid var(--treasury-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--treasury-light);
+        }
+
+        .seal-placeholder span {
+            font-size: 0.55rem;
+            color: var(--treasury-gold);
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .nav-bar {
+            background: var(--treasury-blue);
+            border-bottom: 1px solid var(--treasury-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.75rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2.5fr 1.5fr;
+            gap: 2rem;
+        }
+
+        .primary-card {
+            background: white;
+            padding: 2rem;
+            border: 1px solid var(--treasury-border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            color: var(--treasury-blue);
+            border-left: 3px solid var(--treasury-gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            color: var(--treasury-blue);
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid var(--treasury-border);
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: var(--treasury-gray);
+            margin-bottom: 0.25rem;
+            font-family: 'Arial', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid var(--treasury-border);
+            font-family: 'Times New Roman', serif;
+            font-size: 0.85rem;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--treasury-gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-button {
+            background: var(--treasury-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.75rem;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .submit-button:hover {
+            background: var(--treasury-green);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--treasury-border);
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            color: var(--treasury-blue);
+        }
+
+        .data-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--treasury-border);
+        }
+
+        .stat-box {
+            background: var(--treasury-light);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--treasury-gold);
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.8rem;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: var(--treasury-gray);
+        }
+
+        .stat-value {
+            font-family: monospace;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid var(--treasury-border);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--treasury-gold);
+            border-bottom: 1px solid var(--treasury-border);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .publication-list {
+            list-style: none;
+        }
+
+        .publication-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--treasury-border);
+            font-size: 0.75rem;
+        }
+
+        .publication-list a {
+            color: var(--treasury-blue);
+            text-decoration: none;
+        }
+
+        .publication-list a:hover {
+            color: var(--treasury-gold);
+        }
+
+        .notice {
+            background: var(--treasury-light);
+            padding: 0.75rem;
+            font-size: 0.7rem;
+            color: var(--treasury-gray);
+            margin: 1rem 0;
+            border: 1px solid var(--treasury-border);
+        }
+
+        .footer {
+            background: #1e2a36;
+            color: #aaa;
+            margin-top: 2rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.7rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--treasury-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.3rem 0;
+            font-size: 0.7rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--treasury-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a3a46;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert-success {
+            background: #e6f0e6;
+            border-left: 3px solid var(--treasury-green);
+            padding: 0.75rem;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .alert-error {
+            background: #f5e6e6;
+            border-left: 3px solid var(--treasury-red);
+            padding: 0.75rem;
+            margin: 1rem 0;
+            font-size: 0.8rem;
+        }
+
+        .fiscal-year {
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid var(--treasury-border);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="official-banner">
+        DEPARTMENT OF THE TREASURY | REPUBLIC OF AURELIA | BUREAU OF THE FISCAL SERVICE
+    </div>
+
+    <div class="main-header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>DEPARTMENT OF THE TREASURY</h1>
+                <div class="subtitle">Bureau of the Fiscal Service • Office of Tax Administration • Office of Currency Management</div>
+            </div>
+            <div class="seal-placeholder">
+                <span>DEPARTMENT<br>OF THE<br>TREASURY</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home'); return false;">HOME</a></li>
+                <li><a href="#" onclick="showSection('taxes'); return false;">TAX ADMINISTRATION</a></li>
+                <li><a href="#" onclick="showSection('currency'); return false;">CURRENCY & ECONOMICS</a></li>
+                <li><a href="#" onclick="showSection('budget'); return false;">BUDGET & SPENDING</a></li>
+                <li><a href="#" onclick="showSection('forms'); return false;">FORMS & FILINGS</a></li>
+                <li><a href="#" onclick="window.location.href='index.html';">RETURN TO MAIN PORTAL</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <!-- HOME SECTION -->
+        <div id="home-section">
+            <div class="primary-card">
+                <h1 class="page-title">Department of the Treasury</h1>
+                
+                <p>The Department of the Treasury is the executive agency responsible for managing the fiscal operations of the Republic of Aurelia. Established under the authority of Executive Order EO-002, the Treasury Department administers the national currency, collects federal taxes, manages government accounts, and publishes official financial reports.</p>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">SECRETARY OF THE TREASURY</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">DEPUTY SECRETARY</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">TREASURER OF AURELIA</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">COMMISSIONER OF TAX REVENUE</span>
+                        <span class="stat-value">[To be announced]</span>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Fiscal Summary</h2>
+                <table class="data-table">
+                    <tr>
+                        <th>Item</th>
+                        <th>Amount (AUR)</th>
+                    </tr>
+                    <tr>
+                        <td>Total Tax Revenue (Current Fiscal Year)</td>
+                        <td id="total-revenue">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Total Government Expenditures</td>
+                        <td id="total-expenditures">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Current Treasury Balance</td>
+                        <td id="treasury-balance">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Outstanding Government Obligations</td>
+                        <td id="outstanding-obligations">0.00</td>
+                    </tr>
+                </table>
+
+                <div class="notice">
+                    <strong>FISCAL YEAR 2026</strong><br>
+                    The current fiscal year began March 26, 2026. All financial reports are prepared in accordance with the Aurelian Government Accounting Standards.
+                </div>
+
+                <h2 class="section-title">Official Notices</h2>
+                <div class="stat-row">
+                    <span class="stat-label">March 26, 2026</span>
+                    <span>Treasury Directive TD-001: Establishment of the Aurelian Credit</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">March 26, 2026</span>
+                    <span>Tax Rate Set at 10% Pursuant to Executive Order EO-002</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">March 26, 2026</span>
+                    <span>Fiscal Year 2026 Budget Framework Published</span>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Currency Information</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">Official Currency</span>
+                        <span class="stat-value">Aurelian Credit (AUR)</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Currency Symbol</span>
+                        <span class="stat-value">AUR</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Monetary Authority</span>
+                        <span class="stat-value">Department of the Treasury</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Exchange Rate</span>
+                        <span class="stat-value">Fixed by Treasury</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Tax Information</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">Standard Income Tax Rate</span>
+                        <span class="stat-value">10%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Tax Year</span>
+                        <span class="stat-value">March 26 - March 25</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Filing Deadline</span>
+                        <span class="stat-value">April 15 Annually</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Payment Methods</span>
+                        <span class="stat-value">AUR Transfer</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Publications</h3>
+                    <ul class="publication-list">
+                        <li><a href="#">Treasury Directive TD-001 (PDF)</a></li>
+                        <li><a href="#">Fiscal Year 2026 Budget (PDF)</a></li>
+                        <li><a href="#">Tax Code of Aurelia (PDF)</a></li>
+                        <li><a href="#">Monthly Treasury Statement</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAX ADMINISTRATION SECTION -->
+        <div id="taxes-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Tax Administration</h1>
+                
+                <p>The Office of Tax Administration is responsible for the collection of federal tax revenues, administration of the tax code, and enforcement of tax compliance. All citizens are required to report earnings and remit applicable taxes in accordance with Executive Order EO-002 and the Aurelian Currency and Taxation Act.</p>
+
+                <h2 class="section-title">File Your Tax Return</h2>
+                <form id="tax-return-form">
+                    <div class="form-group">
+                        <label>Citizen Name (as registered with Department of State)</label>
+                        <input type="text" id="taxpayer-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Citizen ID / Application Number</label>
+                        <input type="text" id="taxpayer-id" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tax Period (Year)</label>
+                            <select id="tax-year">
+                                <option value="2026">2026</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Total Annual Earnings (AUR)</label>
+                            <input type="number" id="annual-earnings" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Tax Withheld (if any)</label>
+                        <input type="number" id="tax-withheld" step="0.01" value="0">
+                    </div>
+                    
+                    <div class="notice">
+                        <strong>Tax Calculation:</strong> The standard tax rate is 10% of total earnings. Tax due is calculated as (Earnings × 0.10) minus any taxes already withheld.
+                    </div>
+
+                    <div id="tax-calculation" class="stat-box" style="background: var(--treasury-light);">
+                        <div class="stat-row">
+                            <span class="stat-label">Total Earnings:</span>
+                            <span class="stat-value" id="calc-earnings">0.00 AUR</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Tax Liability (10%):</span>
+                            <span class="stat-value" id="calc-liability">0.00 AUR</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Taxes Withheld:</span>
+                            <span class="stat-value" id="calc-withheld">0.00 AUR</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label"><strong>Amount Due / (Refund):</strong></span>
+                            <span class="stat-value" id="calc-due">0.00 AUR</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">SUBMIT TAX RETURN</button>
+                </form>
+
+                <div id="tax-message"></div>
+
+                <h2 class="section-title">Tax Rates & Regulations</h2>
+                <table class="data-table">
+                    <tr>
+                        <th>Income Bracket</th>
+                        <th>Tax Rate</th>
+                    </tr>
+                    <tr>
+                        <td>0 - 1,000 AUR</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td>1,001 - 5,000 AUR</td>
+                        <td>10%</td>
+                    </tr>
+                    <tr>
+                        <td>5,001 AUR and above</td>
+                        <td>10%</td>
+                    </tr>
+                </table>
+                <div class="notice">Note: The standard tax rate is uniformly applied at 10% pending further legislation. Tax rates may be adjusted by Congress.</div>
+
+                <h2 class="section-title">Penalties for Non-Compliance</h2>
+                <p>Failure to file a tax return or pay taxes due by the deadline may result in:</p>
+                <ul style="margin: 0.5rem 0 0 1.5rem; font-size: 0.8rem;">
+                    <li>Late filing penalty: 5% of tax due per month, up to 25%</li>
+                    <li>Late payment penalty: 1% of tax due per month</li>
+                    <li>Suspension of government services</li>
+                    <li>Referral to the Department of Justice for collection action</li>
+                </ul>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Filing Deadlines</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">Tax Year 2026</span>
+                        <span class="stat-value">April 15, 2027</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Estimated Tax Payments</span>
+                        <span class="stat-value">Quarterly</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Extensions Available</span>
+                        <span class="stat-value">30 Days (Written Request)</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Payment Options</h3>
+                    <ul class="publication-list">
+                        <li>Direct AUR Transfer to Treasury Account</li>
+                        <li>Check or Money Order (made payable to "Aurelian Treasury")</li>
+                        <li>Payroll Withholding (for government employees)</li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Taxpayer Assistance</h3>
+                    <p style="font-size: 0.75rem;">For questions regarding tax filing, payment, or compliance, contact the Office of Tax Administration through official government channels. Allow 3-5 business days for response.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- CURRENCY SECTION -->
+        <div id="currency-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Currency & Economics</h1>
+                
+                <h2 class="section-title">The Aurelian Credit (AUR)</h2>
+                <p>The Aurelian Credit (AUR) is the official currency of the Republic of Aurelia. Established by Executive Order EO-002, the AUR serves as the sole legal tender for all government transactions, tax payments, and official commerce within the Republic.</p>
+
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Currency Name</span>
+                        <span class="stat-value">Aurelian Credit</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Currency Code</span>
+                        <span class="stat-value">AUR</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Monetary Base</span>
+                        <span class="stat-value" id="monetary-base">0.00 AUR</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Currency in Circulation</span>
+                        <span class="stat-value" id="currency-circulation">0.00 AUR</span>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Economic Indicators</h2>
+                <table class="data-table">
+                    <tr>
+                        <th>Indicator</th>
+                        <th>Current Value</th>
+                    </tr>
+                    <tr>
+                        <td>Gross Domestic Product (GDP)</td>
+                        <td id="gdp-value">0.00 AUR</td>
+                    </tr>
+                    <tr>
+                        <td>GDP Growth Rate</td>
+                        <td>Not yet calculated</td>
+                    </tr>
+                    <tr>
+                        <td>Inflation Rate</td>
+                        <td>0.0%</td>
+                    </tr>
+                    <tr>
+                        <td>Unemployment Rate</td>
+                        <td>0.0%</td>
+                    </tr>
+                </table>
+
+                <div class="notice">
+                    <strong>Economic Report:</strong> The Aurelian economy is in its formative stage. Economic indicators will be published quarterly by the Office of Economic Analysis.
+                </div>
+
+                <h2 class="section-title">Monetary Policy</h2>
+                <p>The Department of the Treasury maintains exclusive authority over the minting and regulation of the Aurelian Credit. All currency is issued by the Treasury and backed by the full faith and credit of the Republic of Aurelia.</p>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Exchange Rate Information</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">AUR to Other Currencies</span>
+                        <span class="stat-value">Not Applicable</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Exchange Rate Policy</span>
+                        <span class="stat-value">Fixed by Treasury</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Currency Security Features</h3>
+                    <ul class="publication-list">
+                        <li>Unique serial numbering system</li>
+                        <li>Treasury seal authentication</li>
+                        <li>Official government ledger</li>
+                        <li>All transactions recorded</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- BUDGET SECTION -->
+        <div id="budget-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Budget & Spending</h1>
+                
+                <h2 class="section-title">Fiscal Year 2026 Budget</h2>
+                <p>The Fiscal Year 2026 Budget was established pursuant to Executive Order EO-002. All government expenditures are subject to congressional appropriations and treasury oversight.</p>
+
+                <h2 class="section-title">Expenditures by Department</h2>
+                <table class="data-table" id="expenditure-table">
+                    <tr>
+                        <th>Department / Agency</th>
+                        <th>Budget Allocation (AUR)</th>
+                        <th>Expended to Date</th>
+                    </tr>
+                    <tr>
+                        <td>Department of Defense</td>
+                        <td id="defense-budget">0.00</td>
+                        <td id="defense-expended">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Department of the Treasury</td>
+                        <td id="treasury-budget">0.00</td>
+                        <td id="treasury-expended">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Department of State</td>
+                        <td id="state-budget">0.00</td>
+                        <td id="state-expended">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Department of Justice</td>
+                        <td id="justice-budget">0.00</td>
+                        <td id="justice-expended">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Legislative Branch</td>
+                        <td id="legislative-budget">0.00</td>
+                        <td id="legislative-expended">0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Judicial Branch</td>
+                        <td id="judicial-budget">0.00</td>
+                        <td id="judicial-expended">0.00</td>
+                    </tr>
+                    <tr style="font-weight: bold;">
+                        <td>TOTAL</td>
+                        <td id="total-budget">0.00</td>
+                        <td id="total-expended">0.00</td>
+                    </tr>
+                </table>
+
+                <h2 class="section-title">Budget Request Form</h2>
+                <p>Department heads may submit budget requests for the upcoming fiscal period using the form below. All requests require justification and approval by the Secretary of the Treasury.</p>
+                
+                <form id="budget-request-form">
+                    <div class="form-group">
+                        <label>Requesting Department / Agency</label>
+                        <input type="text" id="request-dept" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Request Amount (AUR)</label>
+                        <input type="number" id="request-amount" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Justification / Purpose</label>
+                        <textarea id="request-justification" rows="3" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">SUBMIT BUDGET REQUEST</button>
+                </form>
+                <div id="budget-message"></div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Budget Documents</h3>
+                    <ul class="publication-list">
+                        <li><a href="#">FY2026 Budget Resolution (PDF)</a></li>
+                        <li><a href="#">Appropriations Summary (PDF)</a></li>
+                        <li><a href="#">Monthly Spending Report</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Appropriations Process</h3>
+                    <p style="font-size: 0.75rem;">Budget requests are reviewed by the Office of Management and Budget, approved by the Secretary of the Treasury, and must be appropriated by Congress. All expenditures are subject to audit.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FORMS SECTION -->
+        <div id="forms-section" class="hidden">
+            <div class="primary-card">
+                <h1 class="page-title">Forms & Filings</h1>
+                
+                <h2 class="section-title">Official Treasury Forms</h2>
+                
+                <div class="stat-box">
+                    <div class="stat-row">
+                        <span class="stat-label">Form TR-1</span>
+                        <span class="stat-value">Individual Income Tax Return</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Form TR-2</span>
+                        <span class="stat-value">Estimated Tax Payment Voucher</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Form TR-3</span>
+                        <span class="stat-value">Request for Extension of Time to File</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Form TR-4</span>
+                        <span class="stat-value">Government Payment Voucher</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Form TR-5</span>
+                        <span class="stat-value">Budget Request Form (Agency Use)</span>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Submit a Form</h2>
+                <form id="form-submission">
+                    <div class="form-group">
+                        <label>Form Type</label>
+                        <select id="form-type">
+                            <option value="TR-1">TR-1: Individual Income Tax Return</option>
+                            <option value="TR-2">TR-2: Estimated Tax Payment Voucher</option>
+                            <option value="TR-3">TR-3: Extension Request</option>
+                            <option value="TR-4">TR-4: Government Payment Voucher</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Submitter Name</label>
+                        <input type="text" id="submitter-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Submitter ID / Citizen Number</label>
+                        <input type="text" id="submitter-id" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Information / Remarks</label>
+                        <textarea id="form-remarks" rows="3"></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">SUBMIT FORM</button>
+                </form>
+                <div id="form-message"></div>
+
+                <div class="notice">
+                    <strong>Electronic Filing:</strong> All forms submitted electronically are considered official filings and will be processed in the order received. Confirmation of receipt will be provided via official government channels.
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="sidebar-card">
+                    <h3>Form Instructions</h3>
+                    <p style="font-size: 0.75rem;">All forms must be completed in full. Incomplete submissions will be returned for correction. Retain a copy of all submitted forms for your records.</p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Processing Times</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">Tax Returns</span>
+                        <span class="stat-value">3-5 Business Days</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Payment Vouchers</span>
+                        <span class="stat-value">1-2 Business Days</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Extension Requests</span>
+                        <span class="stat-value">2-3 Business Days</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>DEPARTMENT OF THE TREASURY</h4>
+                <a href="#" onclick="showSection('home'); return false;">Home</a>
+                <a href="#" onclick="showSection('taxes'); return false;">Tax Administration</a>
+                <a href="#" onclick="showSection('currency'); return false;">Currency & Economics</a>
+                <a href="#" onclick="showSection('budget'); return false;">Budget & Spending</a>
+                <a href="#" onclick="showSection('forms'); return false;">Forms & Filings</a>
+            </div>
+            <div class="footer-section">
+                <h4>BUREAUS & OFFICES</h4>
+                <a href="#">Office of Tax Administration</a>
+                <a href="#">Office of Currency Management</a>
+                <a href="#">Office of Budget & Fiscal Planning</a>
+                <a href="#">Bureau of the Fiscal Service</a>
+            </div>
+            <div class="footer-section">
+                <h4>RESOURCES</h4>
+                <a href="#">Tax Code of Aurelia</a>
+                <a href="#">Treasury Directives</a>
+                <a href="#">Fiscal Reports</a>
+                <a href="#">Frequently Asked Questions</a>
+            </div>
+        </div>
+        <div class="copyright">
+            DEPARTMENT OF THE TREASURY | REPUBLIC OF AURELIA | FISCAL YEAR 2026
+        </div>
+    </div>
+
+    <script>
+        let treasuryData = {
+            totalRevenue: 0,
+            totalExpenditures: 0,
+            treasuryBalance: 0,
+            outstandingObligations: 0,
+            monetaryBase: 0,
+            currencyCirculation: 0,
+            gdp: 0,
+            defenseBudget: 0,
+            defenseExpended: 0,
+            treasuryBudget: 0,
+            treasuryExpended: 0,
+            stateBudget: 0,
+            stateExpended: 0,
+            justiceBudget: 0,
+            justiceExpended: 0,
+            legislativeBudget: 0,
+            legislativeExpended: 0,
+            judicialBudget: 0,
+            judicialExpended: 0
+        };
+
+        function updateAllDisplays() {
+            document.getElementById('total-revenue').textContent = treasuryData.totalRevenue.toFixed(2);
+            document.getElementById('total-expenditures').textContent = treasuryData.totalExpenditures.toFixed(2);
+            document.getElementById('treasury-balance').textContent = treasuryData.treasuryBalance.toFixed(2);
+            document.getElementById('outstanding-obligations').textContent = treasuryData.outstandingObligations.toFixed(2);
+            document.getElementById('monetary-base').textContent = treasuryData.monetaryBase.toFixed(2);
+            document.getElementById('currency-circulation').textContent = treasuryData.currencyCirculation.toFixed(2);
+            document.getElementById('gdp-value').textContent = treasuryData.gdp.toFixed(2);
+            document.getElementById('defense-budget').textContent = treasuryData.defenseBudget.toFixed(2);
+            document.getElementById('defense-expended').textContent = treasuryData.defenseExpended.toFixed(2);
+            document.getElementById('treasury-budget').textContent = treasuryData.treasuryBudget.toFixed(2);
+            document.getElementById('treasury-expended').textContent = treasuryData.treasuryExpended.toFixed(2);
+            document.getElementById('state-budget').textContent = treasuryData.stateBudget.toFixed(2);
+            document.getElementById('state-expended').textContent = treasuryData.stateExpended.toFixed(2);
+            document.getElementById('justice-budget').textContent = treasuryData.justiceBudget.toFixed(2);
+            document.getElementById('justice-expended').textContent = treasuryData.justiceExpended.toFixed(2);
+            document.getElementById('legislative-budget').textContent = treasuryData.legislativeBudget.toFixed(2);
+            document.getElementById('legislative-expended').textContent = treasuryData.legislativeExpended.toFixed(2);
+            document.getElementById('judicial-budget').textContent = treasuryData.judicialBudget.toFixed(2);
+            document.getElementById('judicial-expended').textContent = treasuryData.judicialExpended.toFixed(2);
+            
+            let totalBudget = treasuryData.defenseBudget + treasuryData.treasuryBudget + treasuryData.stateBudget + 
+                             treasuryData.justiceBudget + treasuryData.legislativeBudget + treasuryData.judicialBudget;
+            let totalExpended = treasuryData.defenseExpended + treasuryData.treasuryExpended + treasuryData.stateExpended + 
+                               treasuryData.justiceExpended + treasuryData.legislativeExpended + treasuryData.judicialExpended;
+            document.getElementById('total-budget').textContent = totalBudget.toFixed(2);
+            document.getElementById('total-expended').textContent = totalExpended.toFixed(2);
+        }
+
+        function showSection(section) {
+            const home = document.getElementById('home-section');
+            const taxes = document.getElementById('taxes-section');
+            const currency = document.getElementById('currency-section');
+            const budget = document.getElementById('budget-section');
+            const forms = document.getElementById('forms-section');
+            
+            home.classList.add('hidden');
+            taxes.classList.add('hidden');
+            currency.classList.add('hidden');
+            budget.classList.add('hidden');
+            forms.classList.add('hidden');
+            
+            if (section === 'home') home.classList.remove('hidden');
+            else if (section === 'taxes') taxes.classList.remove('hidden');
+            else if (section === 'currency') currency.classList.remove('hidden');
+            else if (section === 'budget') budget.classList.remove('hidden');
+            else if (section === 'forms') forms.classList.remove('hidden');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('tax-return-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const earnings = parseFloat(document.getElementById('annual-earnings').value) || 0;
+            const withheld = parseFloat(document.getElementById('tax-withheld').value) || 0;
+            const liability = earnings * 0.10;
+            const due = Math.max(0, liability - withheld);
+            const refund = Math.max(0, withheld - liability);
+            
+            treasuryData.totalRevenue += liability;
+            treasuryData.treasuryBalance += liability;
+            updateAllDisplays();
+            
+            document.getElementById('tax-message').innerHTML = `
+                <div class="alert-success">
+                    <strong>Tax Return Filed Successfully</strong><br>
+                    Taxpayer: ${document.getElementById('taxpayer-name').value}<br>
+                    Tax Liability: ${liability.toFixed(2)} AUR<br>
+                    ${due > 0 ? `Amount Due: ${due.toFixed(2)} AUR` : `Refund Due: ${refund.toFixed(2)} AUR`}<br>
+                    Filing Confirmation: TR-${new Date().getFullYear()}-${Math.floor(Math.random() * 10000)}<br>
+                    <em>This confirmation serves as official record. Retain for your files.</em>
+                </div>
+            `;
+            document.getElementById('tax-return-form').reset();
+            setTimeout(() => {
+                document.getElementById('tax-message').innerHTML = '';
+            }, 8000);
+        });
+
+        document.getElementById('budget-request-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('budget-message').innerHTML = `
+                <div class="alert-success">
+                    <strong>Budget Request Received</strong><br>
+                    Department: ${document.getElementById('request-dept').value}<br>
+                    Request Amount: ${parseFloat(document.getElementById('request-amount').value).toFixed(2)} AUR<br>
+                    Reference Number: BUD-${new Date().getFullYear()}-${Math.floor(Math.random() * 1000)}<br>
+                    Status: Under Review by Office of Management and Budget
+                </div>
+            `;
+            document.getElementById('budget-request-form').reset();
+            setTimeout(() => {
+                document.getElementById('budget-message').innerHTML = '';
+            }, 6000);
+        });
+
+        document.getElementById('form-submission').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('form-message').innerHTML = `
+                <div class="alert-success">
+                    <strong>Form Submitted Successfully</strong><br>
+                    Form Type: ${document.getElementById('form-type').value}<br>
+                    Submitter: ${document.getElementById('submitter-name').value}<br>
+                    Submission ID: FRM-${new Date().getFullYear()}-${Math.floor(Math.random() * 10000)}<br>
+                    Processing Time: 2-5 Business Days
+                </div>
+            `;
+            document.getElementById('form-submission').reset();
+            setTimeout(() => {
+                document.getElementById('form-message').innerHTML = '';
+            }, 6000);
+        });
+
+        document.getElementById('annual-earnings').addEventListener('input', function() {
+            const earnings = parseFloat(this.value) || 0;
+            const withheld = parseFloat(document.getElementById('tax-withheld').value) || 0;
+            const liability = earnings * 0.10;
+            const due = liability - withheld;
+            
+            document.getElementById('calc-earnings').textContent = earnings.toFixed(2) + ' AUR';
+            document.getElementById('calc-liability').textContent = liability.toFixed(2) + ' AUR';
+            document.getElementById('calc-withheld').textContent = withheld.toFixed(2) + ' AUR';
+            if (due >= 0) {
+                document.getElementById('calc-due').textContent = due.toFixed(2) + ' AUR Due';
+            } else {
+                document.getElementById('calc-due').textContent = Math.abs(due).toFixed(2) + ' AUR Refund';
+            }
+        });
+
+        document.getElementById('tax-withheld').addEventListener('input', function() {
+            const earnings = parseFloat(document.getElementById('annual-earnings').value) || 0;
+            const withheld = parseFloat(this.value) || 0;
+            const liability = earnings * 0.10;
+            const due = liability - withheld;
+            
+            document.getElementById('calc-earnings').textContent = earnings.toFixed(2) + ' AUR';
+            document.getElementById('calc-liability').textContent = liability.toFixed(2) + ' AUR';
+            document.getElementById('calc-withheld').textContent = withheld.toFixed(2) + ' AUR';
+            if (due >= 0) {
+                document.getElementById('calc-due').textContent = due.toFixed(2) + ' AUR Due';
+            } else {
+                document.getElementById('calc-due').textContent = Math.abs(due).toFixed(2) + ' AUR Refund';
+            }
+        });
+
+        treasuryData.treasuryBalance = 5000;
+        treasuryData.monetaryBase = 10000;
+        treasuryData.currencyCirculation = 5000;
+        treasuryData.gdp = 15000;
+        treasuryData.defenseBudget = 2000;
+        treasuryData.treasuryBudget = 500;
+        treasuryData.stateBudget = 300;
+        treasuryData.justiceBudget = 200;
+        treasuryData.legislativeBudget = 150;
+        treasuryData.judicialBudget = 100;
+        treasuryData.defenseExpended = 450;
+        treasuryData.treasuryExpended = 120;
+        treasuryData.stateExpended = 75;
+        treasuryData.justiceExpended = 30;
+        treasuryData.legislativeExpended = 25;
+        treasuryData.judicialExpended = 10;
+        treasuryData.totalRevenue = 1250;
+        treasuryData.totalExpenditures = 710;
+        
+        updateAllDisplays();
+    </script>
+</body>
+</html>

@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurelian Postal Service | Official Government Agency | Republic of Aurelia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #f5f3ef;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --federal-blue: #0a2f44;
+            --federal-gold: #9b7b3c;
+            --postal-red: #8b3a3a;
+            --postal-blue: #2c5282;
+            --federal-cream: #fef9e6;
+            --federal-gray: #4a5568;
+            --military-green: #2f4f2f;
+        }
+
+        .official-banner {
+            background: var(--federal-blue);
+            color: white;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid var(--federal-gold);
+            font-size: 0.75rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, var(--postal-blue) 0%, #1a3a5a 100%);
+            padding: 1.5rem 0 1rem 0;
+            border-bottom: 3px solid var(--federal-gold);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 1.8rem;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .title-section .subtitle {
+            color: #e0e0e0;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .agency-badge {
+            text-align: right;
+            background: rgba(255,255,255,0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .agency-badge h2 {
+            font-size: 1rem;
+            color: var(--federal-gold);
+            letter-spacing: 2px;
+        }
+
+        .agency-badge p {
+            font-size: 0.7rem;
+            color: #ccc;
+        }
+
+        .nav-bar {
+            background: var(--federal-blue);
+            border-bottom: 1px solid var(--federal-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .content-card {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            color: var(--postal-blue);
+            border-left: 4px solid var(--federal-gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .section-title {
+            font-size: 1.2rem;
+            color: var(--federal-blue);
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid var(--federal-gold);
+            display: inline-block;
+        }
+
+        .military-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .asset-card {
+            background: var(--federal-cream);
+            border-left: 4px solid var(--federal-gold);
+            padding: 1.2rem;
+        }
+
+        .asset-card h4 {
+            color: var(--postal-blue);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .asset-card .count {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--federal-gold);
+            margin: 0.5rem 0;
+        }
+
+        .asset-card p {
+            font-size: 0.85rem;
+            color: var(--federal-gray);
+        }
+
+        .unit-badge {
+            display: inline-block;
+            background: var(--military-green);
+            color: white;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            color: var(--federal-gray);
+        }
+
+        .stat-value {
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        .motto-box {
+            background: linear-gradient(135deg, var(--federal-cream) 0%, #fff 100%);
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--federal-gold);
+            margin: 1.5rem 0;
+        }
+
+        .motto-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--postal-blue);
+        }
+
+        .motto-author {
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--federal-gold);
+        }
+
+        .tracking-form {
+            background: var(--federal-cream);
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .tracking-form input {
+            width: 70%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            font-family: monospace;
+        }
+
+        .tracking-form button {
+            background: var(--postal-blue);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            cursor: pointer;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .tracking-form button:hover {
+            background: var(--federal-gold);
+        }
+
+        .service-list {
+            list-style: none;
+        }
+
+        .service-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .service-icon {
+            width: 40px;
+            font-size: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--federal-gold);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-message {
+            background: #fff3e0;
+            border-left: 4px solid var(--federal-gold);
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            background: #1e2a36;
+            color: #aaa;
+            margin-top: 2rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.75rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--federal-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.4rem 0;
+        }
+
+        .footer-section a:hover {
+            color: var(--federal-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a3a46;
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .agency-badge {
+                text-align: center;
+            }
+            .tracking-form input {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .button-secondary {
+            background: var(--federal-blue);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .deployment-alert {
+            background: var(--military-green);
+            color: white;
+            padding: 0.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .postal-rate {
+            display: inline-block;
+            background: var(--federal-gold);
+            color: var(--federal-blue);
+            padding: 0.2rem 0.5rem;
+            font-weight: bold;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="official-banner">
+        UNITED STATES POSTAL SERVICE | REPUBLIC OF AURELIA | ESTABLISHED 2026 | "NEITHER SNOW NOR RAIN NOR HOSTILE FORCES"
+    </div>
+
+    <div class="main-header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>AURELIAN POSTAL SERVICE</h1>
+                <div class="subtitle">An Agency of the Department of the Treasury | Established 2026</div>
+            </div>
+            <div class="agency-badge">
+                <h2>POSTAL REGULATION COMMISSION</h2>
+                <p>Official Government Agency • Since 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;">HOME</a></li>
+                <li><a href="#" onclick="showPage('services'); return false;">SERVICES & RATES</a></li>
+                <li><a href="#" onclick="showPage('military'); return false;">POSTAL DEFENSE FORCE</a></li>
+                <li><a href="#" onclick="showPage('tracking'); return false;">TRACK & DELIVER</a></li>
+                <li><a href="#" onclick="showPage('careers'); return false;">CAREERS</a></li>
+                <li><a href="#" onclick="window.location.href='index.html';">RETURN TO MAIN PORTAL</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="deployment-banner" class="deployment-alert" style="display: none;">
+        ALERT: POSTAL DEFENSE FORCE DEPLOYED | OPERATION "MAIL STRIKE" IN PROGRESS | ALL ROUTINES PROCEEDING AS SCHEDULED
+    </div>
+
+    <div class="main-content" id="main-content">
+        <!-- Home Page -->
+        <div id="home-section">
+            <div class="content-card">
+                <h1 class="page-title">Aurelian Postal Service</h1>
+                
+                <div class="motto-box">
+                    <div class="motto-text">"Neither Snow Nor Rain Nor Heat Nor Gloom of Night Nor Hostile Armor Columns"</div>
+                    <div class="motto-author">— Official Motto of the Aurelian Postal Service</div>
+                </div>
+
+                <p>The Aurelian Postal Service (APS) is the official mail delivery agency of the Republic of Aurelia. Established in 2026, the APS is responsible for the secure and reliable delivery of all government and private correspondence within the Republic. Due to the unique security challenges of the Aurelian territories, the APS maintains a specialized defense component to ensure mail delivery under all circumstances.</p>
+
+                <div class="alert-message">
+                    <strong>Service Notice:</strong> All mail operations continue as scheduled. The Postal Defense Force remains at readiness level CHARLIE. Priority mail receives armored escort through designated high-risk corridors.
+                </div>
+
+                <h3 class="section-title">Quick Statistics</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Total Personnel</span>
+                    <span class="stat-value">325 (25 Civilian / 300 Combat Trained)</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Mail Processed (to date)</span>
+                    <span class="stat-value">1,247 pieces</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Delivery Success Rate</span>
+                    <span class="stat-value">99.8%</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Combat Escorts Conducted</span>
+                    <span class="stat-value">47</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Armored Vehicles in Fleet</span>
+                    <span class="stat-value">4 M1A1 Abrams MBTs | 2 M-6 Bradleys</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Aerial Assets</span>
+                    <span class="stat-value">4 UH-60 Black Hawks</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Naval Assets</span>
+                    <span class="stat-value">2 Sealift Transport Vessels</span>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Postmaster General</h3>
+                <p><strong>Postmaster General:</strong> [To be announced]</p>
+                <p><strong>Deputy Postmaster:</strong> [To be announced]</p>
+                <p><strong>Commander, Postal Defense Force:</strong> [To be announced]</p>
+                <hr>
+                <p style="font-size: 0.8rem;">The Postmaster General is appointed by the President and confirmed by the Senate. The Commander of the Postal Defense Force reports directly to the Postmaster General.</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Operating Hours</h3>
+                <p><strong>Civilian Mail:</strong> 24/7 Processing</p>
+                <p><strong>Armored Escorts:</strong> As required</p>
+                <p><strong>Administrative Office:</strong> 0900-1700 UTC</p>
+                <hr>
+                <p style="font-size: 0.8rem;">Priority military mail receives expedited handling regardless of time.</p>
+            </div>
+        </div>
+
+        <!-- Services Page -->
+        <div id="services-section" class="hidden">
+            <div class="content-card">
+                <h1 class="page-title">Postal Services & Rates</h1>
+                
+                <h3 class="section-title">Available Services</h3>
+                <ul class="service-list">
+                    <li>
+                        <div class="service-icon">📮</div>
+                        <div><strong>Standard Mail</strong><br>Regular delivery within Aurelian territory. 1-2 business days.</div>
+                        <div class="postal-rate">2 AUR</div>
+                    </li>
+                    <li>
+                        <div class="service-icon">⚡</div>
+                        <div><strong>Priority Mail</strong><br>Expedited handling. Armored escort available upon request.</div>
+                        <div class="postal-rate">5 AUR</div>
+                    </li>
+                    <li>
+                        <div class="service-icon">🛡️</div>
+                        <div><strong>Armored Priority (MILITARY)</strong><br>M1A1 Abrams escort for high-value or sensitive deliveries.</div>
+                        <div class="postal-rate">15 AUR</div>
+                    </li>
+                    <li>
+                        <div class="service-icon">🚁</div>
+                        <div><strong>Aerial Express</strong><br>UH-60 Black Hawk delivery for urgent government correspondence.</div>
+                        <div class="postal-rate">25 AUR</div>
+                    </li>
+                    <li>
+                        <div class="service-icon">⚓</div>
+                        <div><strong>Sealift Cargo</strong><br>Bulk mail and government supplies via transport vessels.</div>
+                        <div class="postal-rate">50 AUR</div>
+                    </li>
+                </ul>
+
+                <h3 class="section-title">Military Mail</h3>
+                <p>Active duty personnel of the Aurelian Armed Forces receive free standard mail service. Priority and armored services available at reduced rates.</p>
+
+                <div class="alert-message">
+                    <strong>Note:</strong> All mail transported via armored convoy is subject to security screening. Classified government correspondence receives special handling through the Postal Defense Force.
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Payment Methods</h3>
+                <p>Postage may be paid using:</p>
+                <ul style="margin-top: 0.5rem; margin-left: 1rem;">
+                    <li>Aurelian Credit (AUR)</li>
+                    <li>Government Postage Stamps</li>
+                    <li>Department of Defense Postal Vouchers</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Postal Defense Force Page -->
+        <div id="military-section" class="hidden">
+            <div class="content-card">
+                <h1 class="page-title">Postal Defense Force</h1>
+                
+                <div class="motto-box">
+                    <div class="motto-text">"The Mail Must Get Through"</div>
+                    <div class="motto-author">— Official Doctrine of the Postal Defense Force</div>
+                </div>
+
+                <p>The Postal Defense Force (PDF) is the armed component of the Aurelian Postal Service. Established to protect mail convoys, secure postal facilities, and ensure the uninterrupted flow of correspondence throughout the Republic, the PDF maintains a formidable arsenal capable of defending against any threat to the nation's mail system.</p>
+
+                <h3 class="section-title">Ground Assets</h3>
+                <div class="military-grid">
+                    <div class="asset-card">
+                        <h4>M1A1 Abrams Main Battle Tank</h4>
+                        <div class="count">4 Units</div>
+                        <p>Armored escort for high-priority mail convoys. Equipped with 120mm smoothbore cannon. Each unit carries up to 500lbs of mail in secure storage.</p>
+                        <div class="unit-badge">1st Armored Postal Cavalry</div>
+                    </div>
+                    <div class="asset-card">
+                        <h4>M-6 Bradley Infantry Fighting Vehicle</h4>
+                        <div class="count">2 Units</div>
+                        <p>Troop transport and convoy escort. Capable of carrying 6 postal combat personnel plus mail containers. Equipped with TOW anti-tank missiles.</p>
+                        <div class="unit-badge">Postal Infantry Transport Unit</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Aerial Assets</h3>
+                <div class="military-grid">
+                    <div class="asset-card">
+                        <h4>UH-60 Black Hawk</h4>
+                        <div class="count">4 Units</div>
+                        <p>Rapid aerial delivery for urgent government mail. Capable of operating in adverse weather conditions. Equipped with door-mounted defensive systems.</p>
+                        <div class="unit-badge">Aerial Postal Express Squadron</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Naval Assets</h3>
+                <div class="military-grid">
+                    <div class="asset-card">
+                        <h4>Sealift Transport Vessels</h4>
+                        <div class="count">2 Units</div>
+                        <p>Heavy cargo transport for bulk mail and government supplies. Capable of sealift operations between Aurelian territories. Each vessel carries up to 10 tons of mail.</p>
+                        <div class="unit-badge">Postal Sealift Command</div>
+                    </div>
+                </div>
+
+                <h3 class="section-title">Personnel</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Combat Trained Personnel</span>
+                    <span class="stat-value">300 Active</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Postal Infantry</span>
+                    <span class="stat-value">180 Personnel</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Armor Crewmen</span>
+                    <span class="stat-value">48 Personnel</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Aerial Operations</span>
+                    <span class="stat-value">32 Personnel</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Naval Detachment</span>
+                    <span class="stat-value">40 Personnel</span>
+                </div>
+
+                <div class="alert-message">
+                    <strong>Deployment Status:</strong> The Postal Defense Force maintains continuous readiness. All assets are fully operational and available for mail convoy escort duties upon request. Units are rotated through training cycles to maintain combat proficiency while ensuring uninterrupted mail service.
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Command Structure</h3>
+                <p><strong>Commander, PDF:</strong> [To be announced]</p>
+                <p><strong>1st Armored Postal Cavalry:</strong> Lt. Colonel [To be announced]</p>
+                <p><strong>Aerial Postal Express:</strong> Major [To be announced]</p>
+                <p><strong>Postal Sealift Command:</strong> Commander [To be announced]</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Doctrine</h3>
+                <p>The Postal Defense Force operates under the principle that mail delivery is a critical government function requiring protection commensurate with its importance. PDF units are authorized to use force to protect mail convoys, postal facilities, and personnel.</p>
+            </div>
+        </div>
+
+        <!-- Tracking Page -->
+        <div id="tracking-section" class="hidden">
+            <div class="content-card">
+                <h1 class="page-title">Track Your Mail</h1>
+                
+                <div class="tracking-form">
+                    <input type="text" id="tracking-number" placeholder="Enter Tracking Number (e.g., APS-2026-0001)">
+                    <button onclick="trackPackage()">TRACK PACKAGE</button>
+                </div>
+
+                <div id="tracking-result"></div>
+
+                <h3 class="section-title">Tracking Status Guide</h3>
+                <div class="stat-row">
+                    <span class="stat-label">📦 ACCEPTED</span>
+                    <span>Package received at postal facility</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🚚 IN TRANSIT</span>
+                    <span>En route via standard conveyance</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🛡️ ARMORED ESCORT</span>
+                    <span>Traveling under M1A1 Abrams protection</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">🚁 AERIAL DELIVERY</span>
+                    <span>En route via UH-60 Black Hawk</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">⚓ SEALIFT</span>
+                    <span>Transport via naval vessel</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">✅ DELIVERED</span>
+                    <span>Successfully delivered to recipient</span>
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Tracking Information</h3>
+                <p>All mail sent through the Aurelian Postal Service receives a unique tracking number. Priority and military mail include real-time location updates. Standard mail provides delivery confirmation.</p>
+            </div>
+        </div>
+
+        <!-- Careers Page -->
+        <div id="careers-section" class="hidden">
+            <div class="content-card">
+                <h1 class="page-title">Careers with the Postal Service</h1>
+                
+                <p>The Aurelian Postal Service is seeking dedicated individuals to join our mission of ensuring reliable mail delivery across the Republic. Both civilian and military positions are available.</p>
+
+                <h3 class="section-title">Current Openings</h3>
+                
+                <div class="asset-card" style="margin: 1rem 0;">
+                    <h4>Postal Infantry (Combat Trained)</h4>
+                    <p>Provide security for mail convoys and postal facilities. Must complete basic training and postal defense certification. Prior military experience preferred.</p>
+                    <div class="unit-badge" style="display: inline-block; margin-top: 0.5rem;">MULTIPLE OPENINGS</div>
+                </div>
+
+                <div class="asset-card" style="margin: 1rem 0;">
+                    <h4>M1A1 Abrams Crewman</h4>
+                    <p>Operate and maintain armored vehicles for mail convoy escort missions. Armor qualification required.</p>
+                    <div class="unit-badge" style="display: inline-block; margin-top: 0.5rem;">4 OPENINGS</div>
+                </div>
+
+                <div class="asset-card" style="margin: 1rem 0;">
+                    <h4>UH-60 Black Hawk Crew Chief</h4>
+                    <p>Support aerial mail delivery operations. Aviation experience required.</p>
+                    <div class="unit-badge" style="display: inline-block; margin-top: 0.5rem;">2 OPENINGS</div>
+                </div>
+
+                <div class="asset-card" style="margin: 1rem 0;">
+                    <h4>Civilian Postal Clerk</h4>
+                    <p>Process mail, assist customers, manage postal records. No combat training required.</p>
+                    <div class="unit-badge" style="display: inline-block; margin-top: 0.5rem;">3 OPENINGS</div>
+                </div>
+
+                <div class="alert-message">
+                    <strong>To Apply:</strong> Submit your application through the Department of State. Include relevant experience and indicate which position you are applying for.
+                </div>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Benefits</h3>
+                <ul style="margin-left: 1rem;">
+                    <li>Competitive salary in AUR</li>
+                    <li>Combat pay for armored and aerial assignments</li>
+                    <li>Government pension plan</li>
+                    <li>Access to government facilities</li>
+                    <li>Official Postal Service identification</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right Sidebar (Visible on all pages) -->
+        <div class="right-column">
+            <div class="sidebar-card">
+                <h3>Postal Defense Force Status</h3>
+                <div class="stat-row">
+                    <span class="stat-label">Readiness Level</span>
+                    <span class="stat-value" style="color: var(--military-green);">CHARLIE</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Active Convoys</span>
+                    <span class="stat-value" id="active-convoys">2</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">M1A1 Abrams Deployed</span>
+                    <span class="stat-value">2 of 4</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">UH-60s Airborne</span>
+                    <span class="stat-value">1 of 4</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Mail Processed Today</span>
+                    <span class="stat-value" id="mail-today">47</span>
+                </div>
+                <button class="button-secondary" onclick="updateDeploymentStatus()" style="width: 100%; margin-top: 1rem;">UPDATE DEPLOYMENT STATUS</button>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Postal Fact</h3>
+                <p style="font-size: 0.85rem;">The Aurelian Postal Service is the only postal service in the world authorized to operate M1A1 Abrams main battle tanks for mail delivery operations. No piece of mail has been lost to hostile action since the PDF's establishment.</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Contact Postal Service</h3>
+                <p>Official Correspondence:</p>
+                <p style="font-family: monospace; font-size: 0.8rem;">Postmaster General<br>Aurelian Postal Service<br>Department of the Treasury<br>Republic of Aurelia</p>
+                <p style="font-size: 0.7rem; margin-top: 0.5rem;">For urgent military mail matters, contact Postal Defense Force Command directly.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>AURELIAN POSTAL SERVICE</h4>
+                <a href="#" onclick="showPage('home'); return false;">Home</a>
+                <a href="#" onclick="showPage('services'); return false;">Services & Rates</a>
+                <a href="#" onclick="showPage('military'); return false;">Postal Defense Force</a>
+                <a href="#" onclick="showPage('tracking'); return false;">Track Package</a>
+                <a href="#" onclick="showPage('careers'); return false;">Careers</a>
+            </div>
+            <div class="footer-section">
+                <h4>RELATED AGENCIES</h4>
+                <a href="#">Department of Defense</a>
+                <a href="#">Department of the Treasury</a>
+                <a href="#">Aurelian Armed Forces</a>
+            </div>
+            <div class="footer-section">
+                <h4>POSTAL DEFENSE FORCE</h4>
+                <a href="#">1st Armored Postal Cavalry</a>
+                <a href="#">Aerial Postal Express</a>
+                <a href="#">Postal Sealift Command</a>
+            </div>
+        </div>
+        <div class="copyright">
+            AURELIAN POSTAL SERVICE | AN AGENCY OF THE DEPARTMENT OF THE TREASURY | "THE MAIL MUST GET THROUGH"
+        </div>
+    </div>
+
+    <script>
+        let convoyCount = 2;
+        let mailCount = 47;
+
+        function showPage(page) {
+            const homeSection = document.getElementById('home-section');
+            const servicesSection = document.getElementById('services-section');
+            const militarySection = document.getElementById('military-section');
+            const trackingSection = document.getElementById('tracking-section');
+            const careersSection = document.getElementById('careers-section');
+            
+            homeSection.classList.add('hidden');
+            servicesSection.classList.add('hidden');
+            militarySection.classList.add('hidden');
+            trackingSection.classList.add('hidden');
+            careersSection.classList.add('hidden');
+            
+            if (page === 'home') {
+                homeSection.classList.remove('hidden');
+            } else if (page === 'services') {
+                servicesSection.classList.remove('hidden');
+            } else if (page === 'military') {
+                militarySection.classList.remove('hidden');
+                document.getElementById('deployment-banner').style.display = 'block';
+                setTimeout(() => {
+                    document.getElementById('deployment-banner').style.display = 'none';
+                }, 5000);
+            } else if (page === 'tracking') {
+                trackingSection.classList.remove('hidden');
+            } else if (page === 'careers') {
+                careersSection.classList.remove('hidden');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function trackPackage() {
+            const trackingNumber = document.getElementById('tracking-number').value.trim();
+            const resultDiv = document.getElementById('tracking-result');
+            
+            if (!trackingNumber) {
+                resultDiv.innerHTML = `
+                    <div class="alert-message" style="background: #ffebee; border-left-color: var(--postal-red);">
+                        Please enter a valid tracking number.
+                    </div>
+                `;
+                return;
+            }
+            
+            const statuses = [
+                'ACCEPTED at Aurelian Central Postal Facility',
+                'IN TRANSIT via standard mail convoy',
+                'ARMORED ESCORT - Under M1A1 Abrams protection',
+                'AERIAL DELIVERY - UH-60 Black Hawk en route',
+                'SEALIFT - Transport vessel underway',
+                'OUT FOR DELIVERY',
+                'DELIVERED to recipient'
+            ];
+            
+            const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+            const estimatedDelivery = new Date();
+            estimatedDelivery.setDate(estimatedDelivery.getDate() + Math.floor(Math.random() * 3) + 1);
+            
+            resultDiv.innerHTML = `
+                <div class="alert-message" style="background: #e8f5e9; border-left-color: var(--military-green);">
+                    <strong>Tracking Number:</strong> ${trackingNumber}<br><br>
+                    <strong>Current Status:</strong> ${randomStatus}<br>
+                    <strong>Last Update:</strong> ${new Date().toLocaleString()}<br>
+                    <strong>Estimated Delivery:</strong> ${estimatedDelivery.toLocaleDateString()}<br><br>
+                    ${randomStatus.includes('ARMORED') ? '<strong>Security Detail:</strong> 1st Armored Postal Cavalry, M1A1 Abrams "Stampede"<br>' : ''}
+                    ${randomStatus.includes('AERIAL') ? '<strong>Aircraft:</strong> UH-60 Black Hawk "Air Mail One"<br>' : ''}
+                    ${randomStatus.includes('SEALIFT') ? '<strong>Vessel:</strong> APSV "Postal Pride"<br>' : ''}
+                </div>
+            `;
+        }
+
+        function updateDeploymentStatus() {
+            convoyCount = Math.floor(Math.random() * 4) + 1;
+            mailCount += Math.floor(Math.random() * 20) + 5;
+            
+            document.getElementById('active-convoys').textContent = convoyCount;
+            document.getElementById('mail-today').textContent = mailCount;
+            
+            const banner = document.getElementById('deployment-banner');
+            banner.style.display = 'block';
+            banner.innerHTML = `POSTAL DEFENSE FORCE UPDATE | ${convoyCount} ACTIVE CONVOYS | ${mailCount} PIECES PROCESSED TODAY | ALL UNITS REPORTING READY`;
+            
+            setTimeout(() => {
+                banner.style.display = 'none';
+                banner.innerHTML = 'ALERT: POSTAL DEFENSE FORCE DEPLOYED | OPERATION "MAIL STRIKE" IN PROGRESS | ALL ROUTINES PROCEEDING AS SCHEDULED';
+            }, 4000);
+        }
+
+        setInterval(() => {
+            const randomConvoy = Math.floor(Math.random() * 3) + 1;
+            if (Math.random() > 0.7) {
+                convoyCount = randomConvoy;
+                document.getElementById('active-convoys').textContent = convoyCount;
+            }
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Republic of Aurelia | Official Government Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #f5f3ef;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --federal-blue: #0a2f44;
+            --federal-gold: #9b7b3c;
+            --federal-red: #8b3a3a;
+            --federal-cream: #fef9e6;
+            --federal-gray: #4a5568;
+            --federal-light: #e8e6e1;
+        }
+
+        .official-banner {
+            background: var(--federal-blue);
+            color: white;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid var(--federal-gold);
+            font-size: 0.75rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .main-header {
+            background: white;
+            padding: 2rem 0 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 2rem;
+            color: var(--federal-blue);
+            letter-spacing: 2px;
+            font-weight: normal;
+        }
+
+        .title-section .subtitle {
+            color: var(--federal-gray);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .official-seal-placeholder {
+            width: 80px;
+            height: 80px;
+            border: 2px solid var(--federal-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--federal-cream);
+        }
+
+        .official-seal-placeholder span {
+            font-size: 0.65rem;
+            color: var(--federal-gold);
+            text-align: center;
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        .nav-bar {
+            background: var(--federal-blue);
+            border-top: 1px solid var(--federal-gold);
+            border-bottom: 1px solid var(--federal-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 1rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: background 0.2s;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.1);
+            text-decoration: none;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .left-column {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            font-size: 1.75rem;
+            color: var(--federal-blue);
+            border-left: 4px solid var(--federal-gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .welcome-text {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .official-section {
+            margin: 2rem 0;
+            padding-top: 1rem;
+            border-top: 1px solid #e0ddd5;
+        }
+
+        .official-section h2 {
+            font-size: 1.25rem;
+            color: var(--federal-blue);
+            margin-bottom: 1rem;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .announcement-list {
+            list-style: none;
+        }
+
+        .announcement-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .announcement-date {
+            font-size: 0.7rem;
+            color: var(--federal-gold);
+            text-transform: uppercase;
+            font-family: monospace;
+        }
+
+        .announcement-title {
+            font-weight: bold;
+            margin: 0.25rem 0;
+            font-size: 1rem;
+        }
+
+        .announcement-summary {
+            font-size: 0.85rem;
+            color: var(--federal-gray);
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--federal-gold);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .fact-list {
+            list-style: none;
+        }
+
+        .fact-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.9rem;
+        }
+
+        .fact-label {
+            font-weight: bold;
+            color: var(--federal-blue);
+        }
+
+        .quick-link {
+            display: block;
+            padding: 0.75rem 0;
+            color: var(--federal-blue);
+            text-decoration: none;
+            border-bottom: 1px solid #eee;
+        }
+
+        .quick-link:hover {
+            color: var(--federal-gold);
+        }
+
+        .branch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .branch-item {
+            background: var(--federal-cream);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .branch-item h4 {
+            color: var(--federal-blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .branch-item p {
+            font-size: 0.75rem;
+            color: var(--federal-gray);
+        }
+
+        .footer {
+            background: #1e2a36;
+            color: #aaa;
+            margin-top: 2rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.75rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--federal-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.4rem 0;
+        }
+
+        .footer-section a:hover {
+            color: var(--federal-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a3a46;
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-direction: column;
+            }
+            .nav-links li a {
+                padding: 0.75rem;
+            }
+            .footer-container {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .button-official {
+            display: inline-block;
+            background: var(--federal-blue);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            text-decoration: none;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            font-family: 'Arial', sans-serif;
+            border: none;
+            cursor: pointer;
+        }
+
+        .button-official:hover {
+            background: var(--federal-gold);
+            color: var(--federal-blue);
+        }
+
+        .status-active {
+            color: #2c7a4d;
+            font-weight: bold;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #e0ddd5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="official-banner">
+        OFFICIAL GOVERNMENT PORTAL | REPUBLIC OF AURELIA | ESTABLISHED 2026
+    </div>
+
+    <div class="main-header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>REPUBLIC OF AURELIA</h1>
+                <div class="subtitle">A Federal Republic | Founded on Liberty, Justice, and Order</div>
+            </div>
+            <div class="official-seal-placeholder">
+                <span>FEDERAL SEAL<br>REPUBLIC OF<br>AURELIA</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="showPage('home'); return false;">HOME</a></li>
+                <li><a href="#" onclick="showPage('government'); return false;">GOVERNMENT</a></li>
+                <li><a href="#" onclick="showPage('executive'); return false;">EXECUTIVE ORDERS</a></li>
+                <li><a href="#" onclick="showPage('congress'); return false;">CONGRESS</a></li>
+                <li><a href="#" onclick="showPage('judiciary'); return false;">JUDICIARY</a></li>
+                <li><a href="#" onclick="showPage('defense'); return false;">DEPARTMENT OF DEFENSE</a></li>
+                <li><a href="#" onclick="showPage('treasury'); return false;">TREASURY</a></li>
+                <li><a href="#" onclick="showPage('archives'); return false;">ARCHIVES</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <!-- Content will be loaded dynamically -->
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>GOVERNMENT</h4>
+                <a href="#" onclick="showPage('government'); return false;">The Constitution</a>
+                <a href="#" onclick="showPage('executive'); return false;">Executive Branch</a>
+                <a href="#" onclick="showPage('congress'); return false;">Legislative Branch</a>
+                <a href="#" onclick="showPage('judiciary'); return false;">Judicial Branch</a>
+            </div>
+            <div class="footer-section">
+                <h4>MILITARY</h4>
+                <a href="#" onclick="showPage('defense'); return false;">Department of Defense</a>
+                <a href="#" onclick="showPage('army'); return false;">Aurelian Army</a>
+                <a href="#" onclick="showPage('navy'); return false;">Aurelian Navy</a>
+                <a href="#" onclick="showPage('marine-corps'); return false;">Marine Corps</a>
+                <a href="#" onclick="showPage('air-force'); return false;">Air Force</a>
+                <a href="#" onclick="showPage('astral-fleet'); return false;">Astral Fleet</a>
+            </div>
+            <div class="footer-section">
+                <h4>RESOURCES</h4>
+                <a href="#" onclick="showPage('treasury'); return false;">Treasury Department</a>
+                <a href="#" onclick="showPage('archives'); return false;">National Archives</a>
+                <a href="#" onclick="showPage('citizenship'); return false;">Citizenship</a>
+            </div>
+            <div class="footer-section">
+                <h4>CAPITOL ACCESS</h4>
+                <a href="#" id="capitol-link">Enter the Capitol</a>
+            </div>
+        </div>
+        <div class="copyright">
+            REPUBLIC OF AURELIA | OFFICIAL GOVERNMENT PORTAL | ALL OFFICIAL DOCUMENTS ARE PROPERTY OF THE FEDERAL GOVERNMENT
+        </div>
+    </div>
+
+    <script>
+        // Citizen portal link
+        document.getElementById('capitol-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('CAPITOL ACCESS\n\nCitizens of Aurelia may access the Capitol through official channels. Contact the Department of State for registration information.');
+        });
+
+        function showPage(page) {
+            const contentDiv = document.getElementById('main-content');
+            
+            if (page === 'home') {
+                contentDiv.innerHTML = getHomePage();
+            } else if (page === 'government') {
+                contentDiv.innerHTML = getGovernmentPage();
+            } else if (page === 'executive') {
+                contentDiv.innerHTML = getExecutivePage();
+            } else if (page === 'congress') {
+                contentDiv.innerHTML = getCongressPage();
+            } else if (page === 'judiciary') {
+                contentDiv.innerHTML = getJudiciaryPage();
+            } else if (page === 'defense') {
+                contentDiv.innerHTML = getDefensePage();
+            } else if (page === 'army') {
+                contentDiv.innerHTML = getArmyPage();
+            } else if (page === 'navy') {
+                contentDiv.innerHTML = getNavyPage();
+            } else if (page === 'marine-corps') {
+                contentDiv.innerHTML = getMarineCorpsPage();
+            } else if (page === 'air-force') {
+                contentDiv.innerHTML = getAirForcePage();
+            } else if (page === 'astral-fleet') {
+                contentDiv.innerHTML = getAstralFleetPage();
+            } else if (page === 'treasury') {
+                contentDiv.innerHTML = getTreasuryPage();
+            } else if (page === 'archives') {
+                contentDiv.innerHTML = getArchivesPage();
+            } else if (page === 'citizenship') {
+                contentDiv.innerHTML = getCitizenshipPage();
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getHomePage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Official Portal of the Republic of Aurelia</h1>
+                    <div class="welcome-text">
+                        Welcome to the official government portal of the Republic of Aurelia. Established in 2026 as a sovereign federal republic, Aurelia operates under a constitution that guarantees the rights and liberties of its citizens.
+                    </div>
+                    <div class="official-section">
+                        <h2>Executive Announcements</h2>
+                        <ul class="announcement-list">
+                            <li>
+                                <div class="announcement-date">MARCH 26, 2026 | EXECUTIVE ORDER EO-001</div>
+                                <div class="announcement-title">Establishment of the Aurelian Armed Forces</div>
+                                <div class="announcement-summary">The President has ordered the establishment of the Aurelian Armed Forces, comprising the Army, Navy, Marine Corps, Air Force, and Astral Fleet. The Astral Fleet shall be commanded by the Grand Admiral, reporting directly to the Secretary of Defense.</div>
+                            </li>
+                            <li>
+                                <div class="announcement-date">MARCH 26, 2026 | TREASURY DIRECTIVE TD-001</div>
+                                <div class="announcement-title">Introduction of the Aurelian Credit</div>
+                                <div class="announcement-summary">The Department of the Treasury announces the establishment of the Aurelian Credit (AUR) as the official national currency. A standard tax rate of ten percent (10%) has been levied on all citizen earnings to fund government operations and national defense.</div>
+                            </li>
+                            <li>
+                                <div class="announcement-date">MARCH 26, 2026 | DEPARTMENT OF STATE</div>
+                                <div class="announcement-title">Citizenship and Naturalization Process Established</div>
+                                <div class="announcement-summary">The Department of State announces the official citizenship process. All citizens are entitled to the rights and protections afforded by the Constitution of the Republic of Aurelia.</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="official-section">
+                        <h2>Congressional Update</h2>
+                        <ul class="announcement-list">
+                            <li>
+                                <div class="announcement-date">SENATE BILL S-001 | UNDER CONSIDERATION</div>
+                                <div class="announcement-title">The Aurelian Currency and Taxation Act of 2026</div>
+                                <div class="announcement-summary">A bill to formally establish the Aurelian Credit as legal tender and codify the tax structure of the Republic. Currently in committee review.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Republic at a Glance</h3>
+                        <ul class="fact-list">
+                            <li><span class="fact-label">Government Type:</span> Federal Republic</li>
+                            <li><span class="fact-label">Constitution:</span> Adopted 2026</li>
+                            <li><span class="fact-label">Population:</span> 5 Citizens</li>
+                            <li><span class="fact-label">Currency:</span> Aurelian Credit (AUR)</li>
+                            <li><span class="fact-label">Tax Rate:</span> 10%</li>
+                            <li><span class="fact-label">National Animal:</span> Eagle</li>
+                            <li><span class="fact-label">National Dish:</span> Pizza</li>
+                            <li><span class="fact-label">National Pastime:</span> Video Games</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Executive Branch</h3>
+                        <ul class="fact-list">
+                            <li><span class="fact-label">President:</span> [To be announced]</li>
+                            <li><span class="fact-label">Vice President:</span> [To be announced]</li>
+                            <li><span class="fact-label">Secretary of Defense:</span> [To be announced]</li>
+                            <li><span class="fact-label">Secretary of the Treasury:</span> [To be announced]</li>
+                            <li><span class="fact-label">Secretary of State:</span> [To be announced]</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Quick Links</h3>
+                        <a href="#" onclick="showPage('defense'); return false;" class="quick-link">Department of Defense</a>
+                        <a href="#" onclick="showPage('astral-fleet'); return false;" class="quick-link">Astral Fleet Command</a>
+                        <a href="#" onclick="showPage('treasury'); return false;" class="quick-link">Treasury Department</a>
+                        <a href="#" onclick="showPage('citizenship'); return false;" class="quick-link">Citizenship Information</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getGovernmentPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Government of the Republic of Aurelia</h1>
+                    <div class="welcome-text">
+                        The government of the Republic of Aurelia is divided into three distinct branches: Executive, Legislative, and Judicial. Powers are separated to ensure accountability and protect the rights of all citizens.
+                    </div>
+                    <div class="official-section">
+                        <h2>Executive Branch</h2>
+                        <p>The executive power is vested in the President of the Republic, who serves as Head of State, Head of Government, and Commander-in-Chief of the Aurelian Armed Forces. The President is assisted by the Vice President and the Cabinet.</p>
+                        <hr>
+                        <p><strong>President:</strong> [To be announced]<br>
+                        <strong>Vice President:</strong> [To be announced]<br>
+                        <strong>Cabinet:</strong> Department of Defense, Department of the Treasury, Department of State, Department of Justice</p>
+                    </div>
+                    <div class="official-section">
+                        <h2>Legislative Branch</h2>
+                        <p>The legislative power is vested in the Congress of the Republic of Aurelia, a bicameral body consisting of the Senate and the House of Representatives. Congress is responsible for drafting and passing legislation, declaring war, and approving the federal budget.</p>
+                        <hr>
+                        <p><strong>Senate:</strong> Two Senators per State<br>
+                        <strong>House of Representatives:</strong> Representation based on population<br>
+                        <strong>Current Session:</strong> Inaugural Session</p>
+                    </div>
+                    <div class="official-section">
+                        <h2>Judicial Branch</h2>
+                        <p>The judicial power is vested in the Supreme Court of Aurelia and any inferior courts established by Congress. The Supreme Court consists of three Justices appointed by the President and confirmed by the Senate. Justices serve lifetime terms.</p>
+                        <hr>
+                        <p><strong>Chief Justice:</strong> [To be announced]<br>
+                        <strong>Associate Justices:</strong> [To be announced], [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>The Constitution</h3>
+                        <p style="font-size: 0.85rem;">The Constitution of the Republic of Aurelia is the supreme law of the land. Adopted in 2026, it establishes the framework of government and guarantees fundamental rights to all citizens.</p>
+                        <a href="#" class="button-official" style="display: inline-block; margin-top: 1rem;" onclick="showPage('archives'); return false;">READ THE CONSTITUTION</a>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Separation of Powers</h3>
+                        <ul class="fact-list">
+                            <li><span class="fact-label">Executive:</span> Enforces laws</li>
+                            <li><span class="fact-label">Legislative:</span> Creates laws</li>
+                            <li><span class="fact-label">Judicial:</span> Interprets laws</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getExecutivePage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Executive Orders</h1>
+                    <div class="official-section">
+                        <h2>Executive Order EO-001</h2>
+                        <p><strong>Issued:</strong> March 26, 2026<br>
+                        <strong>Subject:</strong> Establishment of the Aurelian Armed Forces</p>
+                        <p>By the authority vested in me as President of the Republic of Aurelia, it is hereby ordered that the Aurelian Armed Forces be established, consisting of the Army, Navy, Marine Corps, Air Force, and Astral Fleet. The Astral Fleet shall be commanded by the Grand Admiral, who shall hold the highest rank in the Armed Forces and report directly to the Secretary of Defense.</p>
+                        <p>This order takes effect immediately upon signing.</p>
+                        <hr>
+                        <p><strong>Signed,</strong><br>[President of the Republic of Aurelia]</p>
+                    </div>
+                    <div class="official-section">
+                        <h2>Executive Order EO-002</h2>
+                        <p><strong>Issued:</strong> March 26, 2026<br>
+                        <strong>Subject:</strong> Establishment of the Aurelian Credit</p>
+                        <p>By the authority vested in me as President of the Republic of Aurelia, it is hereby ordered that the Aurelian Credit (AUR) be established as the official currency of the Republic. The Department of the Treasury is hereby authorized to regulate the currency and levy taxes at a rate not to exceed fifteen percent (15%) without congressional approval.</p>
+                        <p>This order takes effect immediately upon signing.</p>
+                        <hr>
+                        <p><strong>Signed,</strong><br>[President of the Republic of Aurelia]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Executive Authority</h3>
+                        <p style="font-size: 0.85rem;">Executive Orders are legally binding directives issued by the President to federal agencies and departments. All Executive Orders must comply with the Constitution and existing federal law.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Document Archives</h3>
+                        <a href="#" onclick="showPage('archives'); return false;" class="quick-link">View All Executive Orders</a>
+                        <a href="#" onclick="showPage('archives'); return false;" class="quick-link">Presidential Proclamations</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCongressPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Congress of the Republic of Aurelia</h1>
+                    <div class="official-section">
+                        <h2>Senate</h2>
+                        <p>The Senate consists of two Senators per State. Senators serve staggered terms and are responsible for confirming presidential appointments, ratifying treaties, and conducting impeachment trials.</p>
+                        <hr>
+                        <p><strong>Current Senators:</strong> [To be announced]</p>
+                    </div>
+                    <div class="official-section">
+                        <h2>House of Representatives</h2>
+                        <p>The House of Representatives consists of members apportioned by population. Representatives serve terms and are responsible for originating revenue bills and initiating impeachment proceedings.</p>
+                        <hr>
+                        <p><strong>Current Representatives:</strong> [To be announced]</p>
+                    </div>
+                    <div class="official-section">
+                        <h2>Pending Legislation</h2>
+                        <ul class="announcement-list">
+                            <li>
+                                <div class="announcement-date">SENATE BILL S-001</div>
+                                <div class="announcement-title">Aurelian Currency and Taxation Act of 2026</div>
+                                <div class="announcement-summary">Establishes the Aurelian Credit as legal tender and codifies the federal tax structure.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Legislative Process</h3>
+                        <p style="font-size: 0.85rem;">Bills may be introduced in either chamber. Passage requires majority vote in both the Senate and House of Representatives before being presented to the President for signature or veto.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Contact Congress</h3>
+                        <p style="font-size: 0.85rem;">Citizens may petition their representatives through official channels. All correspondence is reviewed by the Clerk of the Senate.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getJudiciaryPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Judiciary of the Republic of Aurelia</h1>
+                    <div class="official-section">
+                        <h2>Supreme Court of Aurelia</h2>
+                        <p>The Supreme Court is the highest judicial body in the Republic. The Court has original jurisdiction over cases involving ambassadors, public ministers, and disputes between States, and appellate jurisdiction over all other cases arising under the Constitution and federal law.</p>
+                        <hr>
+                        <p><strong>Chief Justice:</strong> [To be announced]<br>
+                        <strong>Associate Justices:</strong> [To be announced], [To be announced]</p>
+                    </div>
+                    <div class="official-section">
+                        <h2>Court Procedures</h2>
+                        <p>Cases are heard before the full Court. Decisions are made by majority vote and are binding on all lower courts. Written opinions are published in the Aurelian Reporter and made available to the public.</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Judicial Review</h3>
+                        <p style="font-size: 0.85rem;">The Supreme Court has the power of judicial review, allowing it to declare laws and executive actions unconstitutional if they violate the Constitution.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Notable Cases</h3>
+                        <p style="font-size: 0.85rem;">No cases have been filed to date. The Court awaits its first matters.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getDefensePage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Department of Defense</h1>
+                    <div class="welcome-text">
+                        The Department of Defense is responsible for providing the military forces necessary to deter war and protect the security of the Republic of Aurelia. The Department is headed by the Secretary of Defense, who serves as the principal defense policy advisor to the President.
+                    </div>
+                    <div class="official-section">
+                        <h2>Aurelian Armed Forces Structure</h2>
+                        <div class="branch-grid">
+                            <div class="branch-item">
+                                <h4>AURELIAN ARMY</h4>
+                                <p>Ground Forces | Land Warfare</p>
+                            </div>
+                            <div class="branch-item">
+                                <h4>AURELIAN NAVY</h4>
+                                <p>Maritime Operations | Naval Defense</p>
+                            </div>
+                            <div class="branch-item">
+                                <h4>MARINE CORPS</h4>
+                                <p>Expeditionary Forces | Amphibious Assault</p>
+                            </div>
+                            <div class="branch-item">
+                                <h4>AIR FORCE</h4>
+                                <p>Air Superiority | Strategic Transport</p>
+                            </div>
+                            <div class="branch-item">
+                                <h4>ASTRAL FLEET</h4>
+                                <p>System Defense | Fleet Operations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="official-section">
+                        <h2>Command Structure</h2>
+                        <p><strong>Secretary of Defense:</strong> [To be announced]<br>
+                        <strong>Grand Admiral, Astral Fleet:</strong> [To be announced]<br>
+                        <strong>Chief of Staff of the Army:</strong> [To be announced]<br>
+                        <strong>Chief of Naval Operations:</strong> [To be announced]<br>
+                        <strong>Commandant of the Marine Corps:</strong> [To be announced]<br>
+                        <strong>Chief of Staff of the Air Force:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Joint Chiefs of Staff</h3>
+                        <p style="font-size: 0.85rem;">The Joint Chiefs of Staff consist of the senior military leaders from each branch. The Grand Admiral serves as the highest-ranking officer in the Armed Forces.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Military Branches</h3>
+                        <a href="#" onclick="showPage('army'); return false;" class="quick-link">Aurelian Army</a>
+                        <a href="#" onclick="showPage('navy'); return false;" class="quick-link">Aurelian Navy</a>
+                        <a href="#" onclick="showPage('marine-corps'); return false;" class="quick-link">Marine Corps</a>
+                        <a href="#" onclick="showPage('air-force'); return false;" class="quick-link">Air Force</a>
+                        <a href="#" onclick="showPage('astral-fleet'); return false;" class="quick-link">Astral Fleet</a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getArmyPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Aurelian Army</h1>
+                    <div class="official-section">
+                        <p>The Aurelian Army is the land warfare branch of the Aurelian Armed Forces. Responsible for ground-based military operations, the Army maintains readiness for national defense and milsim operations.</p>
+                        <hr>
+                        <h2>Structure</h2>
+                        <p>The Army is organized into divisions and regiments based on operational requirements. Units specialize in infantry, armor, artillery, and special operations.</p>
+                        <hr>
+                        <h2>Leadership</h2>
+                        <p><strong>Chief of Staff of the Army:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Milsim Operations</h3>
+                        <p style="font-size: 0.85rem;">The Army conducts regular milsim operations to maintain tactical proficiency and unit cohesion.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getNavyPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Aurelian Navy</h1>
+                    <div class="official-section">
+                        <p>The Aurelian Navy is the maritime warfare branch of the Aurelian Armed Forces. Responsible for naval operations, coastal defense, and maintaining freedom of navigation.</p>
+                        <hr>
+                        <h2>Structure</h2>
+                        <p>The Navy consists of surface fleet elements, submarine forces, and naval aviation assets.</p>
+                        <hr>
+                        <h2>Leadership</h2>
+                        <p><strong>Chief of Naval Operations:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Fleet Composition</h3>
+                        <p style="font-size: 0.85rem;">Fleet assets are currently being assembled. Citizens with naval interests are encouraged to contact the Department of Defense.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getMarineCorpsPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Marine Corps</h1>
+                    <div class="official-section">
+                        <p>The Marine Corps serves as the expeditionary and amphibious warfare branch of the Aurelian Armed Forces. Marines are trained for rapid deployment and operate as the nation's crisis response force.</p>
+                        <hr>
+                        <h2>Mission</h2>
+                        <p>The Marine Corps maintains readiness for amphibious assault, expeditionary operations, and security missions.</p>
+                        <hr>
+                        <h2>Leadership</h2>
+                        <p><strong>Commandant of the Marine Corps:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Rapid Response</h3>
+                        <p style="font-size: 0.85rem;">Marine units maintain constant readiness for deployment within hours of notification.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAirForcePage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Air Force</h1>
+                    <div class="official-section">
+                        <p>The Air Force is the aerial warfare branch of the Aurelian Armed Forces. Responsible for air superiority, strategic bombing, reconnaissance, and airlift operations.</p>
+                        <hr>
+                        <h2>Structure</h2>
+                        <p>The Air Force organizes into fighter wings, bomber squadrons, and transport groups.</p>
+                        <hr>
+                        <h2>Leadership</h2>
+                        <p><strong>Chief of Staff of the Air Force:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Air Defense</h3>
+                        <p style="font-size: 0.85rem;">The Air Force maintains continuous air defense readiness for the Republic.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAstralFleetPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Astral Fleet</h1>
+                    <div class="official-section">
+                        <p>The Astral Fleet is the space warfare branch of the Aurelian Armed Forces. Responsible for system defense, fleet operations, and strategic deterrence, the Astral Fleet represents the cutting edge of Aurelian military capability.</p>
+                        <hr>
+                        <h2>Command Structure</h2>
+                        <p>The Astral Fleet is commanded by the Grand Admiral, who holds the highest rank in the Aurelian Armed Forces. The Grand Admiral reports directly to the Secretary of Defense and serves as the principal military advisor on fleet operations.</p>
+                        <hr>
+                        <h2>Fleet Composition</h2>
+                        <p>The Astral Fleet is organized into numbered fleets, each commanded by a Fleet Admiral. Fleet assets include capital ships, escort vessels, and support craft.</p>
+                        <hr>
+                        <h2>Leadership</h2>
+                        <p><strong>Grand Admiral:</strong> [To be announced]<br>
+                        <strong>Chief of Fleet Operations:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Fleet Command</h3>
+                        <p style="font-size: 0.85rem;">The Grand Admiral exercises operational control over all fleet assets and serves as the highest-ranking officer in the Aurelian Armed Forces.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Strategic Doctrine</h3>
+                        <p style="font-size: 0.85rem;">The Astral Fleet maintains a doctrine of forward defense and strategic deterrence.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getTreasuryPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Department of the Treasury</h1>
+                    <div class="official-section">
+                        <h2>Aurelian Credit (AUR)</h2>
+                        <p>The Aurelian Credit is the official currency of the Republic. The Treasury Department maintains exclusive authority over the minting and regulation of currency.</p>
+                        <hr>
+                        <h2>Taxation</h2>
+                        <p>The standard federal tax rate is ten percent (10%) of all citizen earnings. Tax revenue funds government operations, national defense, and public works.</p>
+                        <hr>
+                        <h2>Treasury Reports</h2>
+                        <p><strong>Current Treasury Balance:</strong> [To be announced]<br>
+                        <strong>Fiscal Year:</strong> 2026<br>
+                        <strong>Tax Revenue to Date:</strong> [To be announced]</p>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Currency Information</h3>
+                        <p style="font-size: 0.85rem;">The Aurelian Credit (AUR) is the sole legal tender for all government transactions, tax payments, and official commerce.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Tax Compliance</h3>
+                        <p style="font-size: 0.85rem;">All citizens are required to report earnings and pay applicable taxes. Failure to comply may result in penalties as prescribed by law.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getArchivesPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">National Archives</h1>
+                    <div class="official-section">
+                        <h2>Constitution of the Republic of Aurelia</h2>
+                        <p><strong>Adopted:</strong> March 26, 2026</p>
+                        <p>The Constitution establishes the framework of government and guarantees fundamental rights to all citizens. It is the supreme law of the land.</p>
+                        <a href="#" class="button-official" style="display: inline-block;">VIEW FULL TEXT</a>
+                    </div>
+                    <div class="official-section">
+                        <h2>Executive Orders</h2>
+                        <ul class="announcement-list">
+                            <li><a href="#" onclick="showPage('executive'); return false;" style="color: var(--federal-blue);">EO-001: Establishment of the Aurelian Armed Forces</a></li>
+                            <li><a href="#" onclick="showPage('executive'); return false;" style="color: var(--federal-blue);">EO-002: Establishment of the Aurelian Credit</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Document Access</h3>
+                        <p style="font-size: 0.85rem;">All government documents are public records and may be accessed by citizens upon request.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCitizenshipPage() {
+            return `
+                <div class="left-column">
+                    <h1 class="page-title">Citizenship Information</h1>
+                    <div class="official-section">
+                        <h2>Rights of Citizens</h2>
+                        <p>All citizens of the Republic of Aurelia are entitled to the following rights as guaranteed by the Constitution:</p>
+                        <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                            <li>Freedom of speech and expression</li>
+                            <li>The right to vote in federal elections</li>
+                            <li>The right to petition the government</li>
+                            <li>The right to a fair hearing before the judiciary</li>
+                            <li>Equal protection under the law</li>
+                        </ul>
+                    </div>
+                    <div class="official-section">
+                        <h2>Responsibilities of Citizens</h2>
+                        <p>Citizens are expected to:</p>
+                        <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                            <li>Comply with all laws and regulations</li>
+                            <li>Pay applicable taxes</li>
+                            <li>Participate in the democratic process</li>
+                            <li>Serve in defense of the Republic when called</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="right-column">
+                    <div class="sidebar-card">
+                        <h3>Naturalization Process</h3>
+                        <p style="font-size: 0.85rem;">Individuals seeking citizenship must complete the naturalization process through the Department of State. Contact the Department for application procedures.</p>
+                    </div>
+                    <div class="sidebar-card">
+                        <h3>Certificate of Citizenship</h3>
+                        <p style="font-size: 0.85rem;">All citizens may request an official Certificate of Citizenship from the Department of State. This document serves as proof of citizenship and is required for government services.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load home page on initial load
+        showPage('home');
+    </script>
+</body>
+</html>

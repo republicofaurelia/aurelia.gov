@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department of State | Republic of Aurelia | Citizenship & Immigration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Georgia, serif;
+            background: #f5f3ef;
+            color: #1e2a3e;
+            line-height: 1.5;
+        }
+
+        :root {
+            --federal-blue: #0a2f44;
+            --federal-gold: #9b7b3c;
+            --federal-red: #8b3a3a;
+            --federal-cream: #fef9e6;
+            --federal-gray: #4a5568;
+            --federal-light: #e8e6e1;
+            --status-pending: #b68b40;
+            --status-approved: #2c7a4d;
+            --status-rejected: #9e2a2a;
+        }
+
+        .official-banner {
+            background: var(--federal-blue);
+            color: white;
+            padding: 0.5rem 0;
+            border-bottom: 3px solid var(--federal-gold);
+            font-size: 0.75rem;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .main-header {
+            background: white;
+            padding: 1.5rem 0 1rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .title-section h1 {
+            font-size: 1.5rem;
+            color: var(--federal-blue);
+            letter-spacing: 1px;
+        }
+
+        .title-section .subtitle {
+            color: var(--federal-gray);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .department-badge {
+            text-align: right;
+        }
+
+        .department-badge h2 {
+            font-size: 1rem;
+            color: var(--federal-gold);
+            letter-spacing: 2px;
+        }
+
+        .department-badge p {
+            font-size: 0.7rem;
+            color: var(--federal-gray);
+        }
+
+        .nav-bar {
+            background: var(--federal-blue);
+            border-bottom: 1px solid var(--federal-gold);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            display: block;
+            padding: 0.8rem 1.25rem;
+            color: white;
+            text-decoration: none;
+            font-family: 'Arial', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            transition: background 0.2s;
+        }
+
+        .nav-links li a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .page-title {
+            font-size: 1.5rem;
+            color: var(--federal-blue);
+            border-left: 4px solid var(--federal-gold);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: normal;
+        }
+
+        .form-section {
+            margin-bottom: 1.75rem;
+        }
+
+        .form-section h3 {
+            font-size: 1rem;
+            color: var(--federal-blue);
+            margin-bottom: 1rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 1px solid #e0ddd5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: var(--federal-gray);
+            margin-bottom: 0.25rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            font-family: 'Times New Roman', serif;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--federal-gold);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .checkbox-group label {
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+
+        .submit-button {
+            background: var(--federal-blue);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 0.9rem;
+            font-family: 'Arial', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        .submit-button:hover {
+            background: var(--federal-gold);
+            color: var(--federal-blue);
+        }
+
+        .status-card {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .status-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--federal-gold);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-info {
+            background: var(--federal-cream);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+
+        .status-pending {
+            background: var(--status-pending);
+            color: white;
+        }
+
+        .status-approved {
+            background: var(--status-approved);
+            color: white;
+        }
+
+        .status-rejected {
+            background: var(--status-rejected);
+            color: white;
+        }
+
+        .application-id {
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--federal-blue);
+        }
+
+        .info-box {
+            background: var(--federal-cream);
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            border-left: 3px solid var(--federal-gold);
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-card h3 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--federal-gold);
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .requirement-list {
+            list-style: none;
+        }
+
+        .requirement-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 0.85rem;
+        }
+
+        .footer {
+            background: #1e2a36;
+            color: #aaa;
+            margin-top: 2rem;
+            padding: 2rem 0 1rem 0;
+            font-size: 0.75rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--federal-gold);
+            margin-bottom: 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin: 0.4rem 0;
+        }
+
+        .footer-section a:hover {
+            color: var(--federal-gold);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #2a3a46;
+            font-size: 0.7rem;
+        }
+
+        @media (max-width: 800px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            .department-badge {
+                text-align: center;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .alert {
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background: #e8f5e9;
+            border-color: var(--status-approved);
+            color: #1e4620;
+        }
+
+        .alert-error {
+            background: #ffebee;
+            border-color: var(--status-rejected);
+            color: #8b3a3a;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+        }
+
+        .search-box button {
+            background: var(--federal-blue);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: var(--federal-gold);
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            border-top: 1px solid #e0ddd5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="official-banner">
+        UNITED STATES DEPARTMENT OF STATE | REPUBLIC OF AURELIA | BUREAU OF CITIZENSHIP AND IMMIGRATION SERVICES
+    </div>
+
+    <div class="main-header">
+        <div class="header-container">
+            <div class="title-section">
+                <h1>DEPARTMENT OF STATE</h1>
+                <div class="subtitle">Bureau of Citizenship and Immigration Services | Republic of Aurelia</div>
+            </div>
+            <div class="department-badge">
+                <h2>FORM N-400</h2>
+                <p>Application for Naturalization</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="nav-bar">
+        <div class="nav-container">
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('apply'); return false;">APPLY FOR CITIZENSHIP</a></li>
+                <li><a href="#" onclick="showSection('status'); return false;">CHECK APPLICATION STATUS</a></li>
+                <li><a href="#" onclick="showSection('requirements'); return false;">REQUIREMENTS</a></li>
+                <li><a href="#" onclick="showSection('resources'); return false;">RESOURCES</a></li>
+                <li><a href="#" onclick="window.location.href='index.html';">RETURN TO MAIN PORTAL</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="main-content" id="main-content">
+        <!-- Apply Section -->
+        <div id="apply-section">
+            <div class="form-container">
+                <h1 class="page-title">Application for Citizenship | Form N-400</h1>
+                
+                <div id="form-message"></div>
+
+                <form id="citizenship-form">
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Legal Name (First, Middle, Last)</label>
+                                <input type="text" id="full-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" id="dob" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Place of Birth (City, Country)</label>
+                                <input type="text" id="birthplace" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Current Nationality</label>
+                                <input type="text" id="nationality" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Contact Information</h3>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Discord Username (for official correspondence)</label>
+                            <input type="text" id="discord" required>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Residence Information</h3>
+                        <div class="form-group">
+                            <label>Current Place of Residence (City, State/Province, Country)</label>
+                            <input type="text" id="residence" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Time Zone (UTC Offset)</label>
+                            <select id="timezone" required>
+                                <option value="">Select Time Zone</option>
+                                <option value="UTC-12">UTC-12: Baker Island</option>
+                                <option value="UTC-11">UTC-11: American Samoa</option>
+                                <option value="UTC-10">UTC-10: Hawaii</option>
+                                <option value="UTC-9">UTC-9: Alaska</option>
+                                <option value="UTC-8">UTC-8: Pacific Time (US & Canada)</option>
+                                <option value="UTC-7">UTC-7: Mountain Time</option>
+                                <option value="UTC-6">UTC-6: Central Time</option>
+                                <option value="UTC-5">UTC-5: Eastern Time</option>
+                                <option value="UTC-4">UTC-4: Atlantic Time</option>
+                                <option value="UTC-3">UTC-3: Brazil, Argentina</option>
+                                <option value="UTC-2">UTC-2: South Georgia</option>
+                                <option value="UTC-1">UTC-1: Azores</option>
+                                <option value="UTC+0">UTC+0: London, Dublin</option>
+                                <option value="UTC+1">UTC+1: Central European Time</option>
+                                <option value="UTC+2">UTC+2: Eastern European Time</option>
+                                <option value="UTC+3">UTC+3: Moscow, Istanbul</option>
+                                <option value="UTC+4">UTC+4: Dubai, Baku</option>
+                                <option value="UTC+5">UTC+5: Pakistan, Kazakhstan</option>
+                                <option value="UTC+6">UTC+6: Bangladesh, Bhutan</option>
+                                <option value="UTC+7">UTC+7: Thailand, Vietnam</option>
+                                <option value="UTC+8">UTC+8: China, Singapore, Perth</option>
+                                <option value="UTC+9">UTC+9: Japan, Korea</option>
+                                <option value="UTC+10">UTC+10: Sydney, Melbourne</option>
+                                <option value="UTC+11">UTC+11: Solomon Islands</option>
+                                <option value="UTC+12">UTC+12: Auckland, Fiji</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Oath of Allegiance</h3>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="oath" required>
+                            <label>I solemnly swear that I will support and defend the Constitution of the Republic of Aurelia against all enemies, foreign and domestic; that I will bear true faith and allegiance to the same; and that I will obey the laws of the Republic. I affirm that all information provided in this application is true and correct to the best of my knowledge.</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">SUBMIT APPLICATION</button>
+                </form>
+
+                <div class="info-box">
+                    <strong>Processing Information:</strong> Citizenship applications are reviewed by the Bureau of Citizenship and Immigration Services. Processing typically takes 1-3 business days. You will receive a response via Discord or email with your application ID and status. Do not submit duplicate applications.
+                </div>
+            </div>
+        </div>
+
+        <!-- Status Section (Hidden by default) -->
+        <div id="status-section" class="hidden">
+            <div class="form-container">
+                <h1 class="page-title">Check Application Status</h1>
+                
+                <div class="search-box">
+                    <input type="text" id="search-id" placeholder="Enter Application ID (e.g., AUR-2026-0001)">
+                    <button onclick="checkStatus()">CHECK STATUS</button>
+                </div>
+
+                <div id="status-result"></div>
+
+                <div class="info-box">
+                    <strong>Application ID Format:</strong> Applications are assigned IDs in the format AUR-YYYY-####. You should have received this ID via email or Discord after submission.
+                </div>
+            </div>
+        </div>
+
+        <!-- Requirements Section (Hidden by default) -->
+        <div id="requirements-section" class="hidden">
+            <div class="form-container">
+                <h1 class="page-title">Citizenship Requirements</h1>
+                
+                <div class="official-section">
+                    <h3>Eligibility Criteria</h3>
+                    <p>To be eligible for citizenship in the Republic of Aurelia, applicants must meet the following requirements:</p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li>Be at least 13 years of age</li>
+                        <li>Demonstrate commitment to the values and principles of the Republic</li>
+                        <li>Agree to abide by the Constitution and laws of Aurelia</li>
+                        <li>Provide accurate and truthful information on the application</li>
+                        <li>Be willing to participate in the democratic process</li>
+                    </ul>
+                </div>
+
+                <div class="official-section">
+                    <h3>Application Process</h3>
+                    <p>The naturalization process consists of the following steps:</p>
+                    <ol style="margin: 1rem 0 1rem 2rem;">
+                        <li>Submit completed Form N-400 with all required information</li>
+                        <li>Application review by the Bureau of Citizenship (1-3 business days)</li>
+                        <li>Background verification and eligibility determination</li>
+                        <li>Notification of decision via email or Discord</li>
+                        <li>If approved, issuance of Certificate of Citizenship</li>
+                    </ol>
+                </div>
+
+                <div class="official-section">
+                    <h3>Rights Upon Naturalization</h3>
+                    <p>Citizens of the Republic of Aurelia are entitled to:</p>
+                    <ul style="margin: 1rem 0 1rem 2rem;">
+                        <li>The right to vote in federal elections</li>
+                        <li>The right to hold public office</li>
+                        <li>The right to petition the government</li>
+                        <li>Protection under the Constitution and laws of the Republic</li>
+                        <li>Access to government services and programs</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <strong>Note:</strong> Citizenship may be revoked if it is determined that the application contained false information or if the citizen engages in activities contrary to the interests of the Republic.
+                </div>
+            </div>
+        </div>
+
+        <!-- Resources Section (Hidden by default) -->
+        <div id="resources-section" class="hidden">
+            <div class="form-container">
+                <h1 class="page-title">Resources for Prospective Citizens</h1>
+                
+                <div class="official-section">
+                    <h3>Constitution of the Republic of Aurelia</h3>
+                    <p>The Constitution establishes the framework of government and guarantees fundamental rights. All citizens are encouraged to read and understand the supreme law of the land.</p>
+                    <a href="#" style="color: var(--federal-gold);">Read the Constitution →</a>
+                </div>
+
+                <div class="official-section">
+                    <h3>Frequently Asked Questions</h3>
+                    
+                    <p><strong>How long does the application process take?</strong><br>Most applications are processed within 1-3 business days. You will receive a notification once a decision has been made.</p>
+                    
+                    <p><strong>Can I apply if I am not currently in Aurelia's Discord server?</strong><br>Yes. Citizenship is open to all eligible individuals regardless of current server membership. Upon approval, you will be granted access to the Capitol.</p>
+                    
+                    <p><strong>What happens after my application is approved?</strong><br>Approved applicants receive a Certificate of Citizenship and are granted access to the Capitol. You will be assigned to a state and become eligible to vote in elections.</p>
+                    
+                    <p><strong>Can my application be denied?</strong><br>Yes. Applications may be denied if information is found to be false or if the applicant does not meet eligibility requirements. Denied applicants may reapply after 30 days.</p>
+                </div>
+
+                <div class="info-box">
+                    <strong>Contact the Bureau:</strong> For questions about the citizenship process, contact the Bureau of Citizenship and Immigration Services via official government channels.
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar -->
+        <div class="right-column">
+            <div class="sidebar-card">
+                <h3>Processing Status</h3>
+                <div class="status-info">
+                    <div>Applications Currently Pending</div>
+                    <div style="font-size: 2rem; font-weight: bold;" id="pending-count">0</div>
+                </div>
+                <p style="font-size: 0.75rem; text-align: center;">Last updated: Today</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Important Information</h3>
+                <ul class="requirement-list">
+                    <li>No filing fee required</li>
+                    <li>Applications reviewed in order received</li>
+                    <li>Decision notification sent within 1-3 days</li>
+                    <li>All information kept confidential</li>
+                    <li>One application per person</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-card">
+                <h3>Contact</h3>
+                <ul class="requirement-list">
+                    <li><strong>Bureau of Citizenship</strong></li>
+                    <li>Department of State</li>
+                    <li>Republic of Aurelia</li>
+                    <li>---</li>
+                    <li>Official correspondence only through government channels</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>DEPARTMENT OF STATE</h4>
+                <a href="#" onclick="showSection('apply'); return false;">Apply for Citizenship</a>
+                <a href="#" onclick="showSection('status'); return false;">Check Status</a>
+                <a href="#" onclick="showSection('requirements'); return false;">Requirements</a>
+                <a href="#" onclick="showSection('resources'); return false;">Resources</a>
+            </div>
+            <div class="footer-section">
+                <h4>BUREAU OF CITIZENSHIP</h4>
+                <a href="#">Form N-400 Instructions</a>
+                <a href="#">Certificate of Citizenship</a>
+                <a href="#">Naturalization Records</a>
+            </div>
+            <div class="footer-section">
+                <h4>RELATED AGENCIES</h4>
+                <a href="#">Executive Office</a>
+                <a href="#">Department of Justice</a>
+                <a href="#">National Archives</a>
+            </div>
+        </div>
+        <div class="copyright">
+            BUREAU OF CITIZENSHIP AND IMMIGRATION SERVICES | DEPARTMENT OF STATE | REPUBLIC OF AURELIA
+        </div>
+    </div>
+
+    <script>
+        // Load applications from localStorage or initialize empty
+        let applications = JSON.parse(localStorage.getItem('aurelia_applications')) || [];
+
+        function updatePendingCount() {
+            const pending = applications.filter(app => app.status === 'pending').length;
+            const pendingElement = document.getElementById('pending-count');
+            if (pendingElement) {
+                pendingElement.textContent = pending;
+            }
+        }
+
+        function generateApplicationId() {
+            const year = new Date().getFullYear();
+            const count = applications.length + 1;
+            const paddedCount = String(count).padStart(4, '0');
+            return `AUR-${year}-${paddedCount}`;
+        }
+
+        function saveApplication(data) {
+            const applicationId = generateApplicationId();
+            const now = new Date();
+            
+            const newApplication = {
+                id: applicationId,
+                fullName: data.fullName,
+                dob: data.dob,
+                birthplace: data.birthplace,
+                nationality: data.nationality,
+                email: data.email,
+                discord: data.discord,
+                residence: data.residence,
+                timezone: data.timezone,
+                status: 'pending',
+                submittedDate: now.toISOString(),
+                lastUpdated: now.toISOString()
+            };
+            
+            applications.push(newApplication);
+            localStorage.setItem('aurelia_applications', JSON.stringify(applications));
+            updatePendingCount();
+            
+            return newApplication;
+        }
+
+        function getApplicationById(id) {
+            return applications.find(app => app.id === id);
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function showSection(section) {
+            const applySection = document.getElementById('apply-section');
+            const statusSection = document.getElementById('status-section');
+            const requirementsSection = document.getElementById('requirements-section');
+            const resourcesSection = document.getElementById('resources-section');
+            
+            applySection.classList.add('hidden');
+            statusSection.classList.add('hidden');
+            requirementsSection.classList.add('hidden');
+            resourcesSection.classList.add('hidden');
+            
+            if (section === 'apply') {
+                applySection.classList.remove('hidden');
+            } else if (section === 'status') {
+                statusSection.classList.remove('hidden');
+            } else if (section === 'requirements') {
+                requirementsSection.classList.remove('hidden');
+            } else if (section === 'resources') {
+                resourcesSection.classList.remove('hidden');
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function checkStatus() {
+            const searchId = document.getElementById('search-id').value.trim().toUpperCase();
+            const resultDiv = document.getElementById('status-result');
+            
+            if (!searchId) {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-error">
+                        Please enter an Application ID.
+                    </div>
+                `;
+                return;
+            }
+            
+            const application = getApplicationById(searchId);
+            
+            if (!application) {
+                resultDiv.innerHTML = `
+                    <div class="alert alert-error">
+                        <strong>Application Not Found</strong><br>
+                        No application with ID ${searchId} exists. Please verify your Application ID and try again. If you recently submitted, please allow up to 24 hours for processing.
+                    </div>
+                `;
+                return;
+            }
+            
+            let statusHtml = '';
+            let statusClass = '';
+            let statusText = '';
+            
+            if (application.status === 'pending') {
+                statusClass = 'status-pending';
+                statusText = 'PENDING REVIEW';
+                statusHtml = `
+                    <div class="alert" style="background: #fef9e6; border-color: var(--status-pending);">
+                        <strong>Application Status: Under Review</strong><br>
+                        Your application has been received and is currently being reviewed by the Bureau of Citizenship. You will receive a notification once a decision has been made. Processing typically takes 1-3 business days.
+                    </div>
+                `;
+            } else if (application.status === 'approved') {
+                statusClass = 'status-approved';
+                statusText = 'APPROVED';
+                statusHtml = `
+                    <div class="alert alert-success">
+                        <strong>Application Status: APPROVED</strong><br>
+                        Congratulations! Your application for citizenship has been approved. You will receive your Certificate of Citizenship and Capitol access credentials within 24 hours.
+                    </div>
+                `;
+            } else if (application.status === 'rejected') {
+                statusClass = 'status-rejected';
+                statusText = 'REJECTED';
+                statusHtml = `
+                    <div class="alert alert-error">
+                        <strong>Application Status: REJECTED</strong><br>
+                        Your application was not approved. You may reapply after 30 days. Contact the Bureau of Citizenship for additional information.
+                    </div>
+                `;
+            }
+            
+            resultDiv.innerHTML = `
+                <div class="status-info">
+                    <div>Application ID</div>
+                    <div class="application-id">${application.id}</div>
+                    <div class="status-badge ${statusClass}">${statusText}</div>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p><strong>Applicant:</strong> ${application.fullName}</p>
+                    <p><strong>Submitted:</strong> ${formatDate(application.submittedDate)}</p>
+                    <p><strong>Last Updated:</strong> ${formatDate(application.lastUpdated)}</p>
+                </div>
+                ${statusHtml}
+            `;
+        }
+
+        document.getElementById('citizenship-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('full-name').value.trim(),
+                dob: document.getElementById('dob').value,
+                birthplace: document.getElementById('birthplace').value.trim(),
+                nationality: document.getElementById('nationality').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                discord: document.getElementById('discord').value.trim(),
+                residence: document.getElementById('residence').value.trim(),
+                timezone: document.getElementById('timezone').value
+            };
+            
+            // Basic validation
+            if (!formData.fullName || !formData.dob || !formData.birthplace || !formData.nationality ||
+                !formData.email || !formData.discord || !formData.residence || !formData.timezone) {
+                document.getElementById('form-message').innerHTML = `
+                    <div class="alert alert-error">
+                        Please complete all required fields.
+                    </div>
+                `;
+                return;
+            }
+            
+            const application = saveApplication(formData);
+            
+            document.getElementById('citizenship-form').reset();
+            
+            document.getElementById('form-message').innerHTML = `
+                <div class="alert alert-success">
+                    <strong>Application Submitted Successfully</strong><br>
+                    Your Application ID is: <strong>${application.id}</strong><br><br>
+                    Please save this ID for future reference. You will receive a decision within 1-3 business days via Discord or email.<br><br>
+                    <a href="#" onclick="showSection('status'); document.getElementById('search-id').value='${application.id}'; checkStatus(); return false;" style="color: var(--federal-gold);">Check your application status →</a>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                const messageDiv = document.getElementById('form-message');
+                if (messageDiv) {
+                    setTimeout(() => {
+                        messageDiv.innerHTML = '';
+                    }, 10000);
+                }
+            }, 5000);
+            
+            updatePendingCount();
+        });
+        
+        updatePendingCount();
+    </script>
+</body>
+</html>
